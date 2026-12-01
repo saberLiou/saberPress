@@ -8,7 +8,8 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "ai:link": "node scripts/ai-link.mjs"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
