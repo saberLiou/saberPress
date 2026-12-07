@@ -27,7 +27,7 @@ export default defineConfig({
           { text: 'Topics', link: '/' },
           { text: 'Software Development Tips', link: '/software-development-tips' },
         ],
-        collapsed: false,
+        collapsed: true,
         base: '/general',
       },
       {
@@ -38,6 +38,15 @@ export default defineConfig({
         ],
         collapsed: true,
         base: '/golang',
+      },
+      {
+        text: 'Java',
+        items: [
+          { text: 'Topics', link: '/' },
+          { text: 'Version Syntaxes', link: '/version-syntaxes' },
+        ],
+        collapsed: true,
+        base: '/java',
       },
     ],
     search: {

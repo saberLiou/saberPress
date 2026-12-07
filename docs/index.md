@@ -12,6 +12,9 @@ hero:
     - theme: alt
       text: Golang
       link: /golang
+    - theme: alt
+      text: Java
+      link: /java
   #   - theme: alt
   #     text: API Examples
   #     link: /api-examples

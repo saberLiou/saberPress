@@ -42,7 +42,7 @@ Section `index.md` pages are left out by `ignoreFiles: ['*/index.md']`, as they 
 
 ## Structure
 
-```
+```sh
 .
 ├─ .ai/
 │  └─ skills/               # Agent skills, one folder per skill (see Agent skills)
