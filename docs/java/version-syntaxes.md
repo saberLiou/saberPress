@@ -817,7 +817,7 @@ import java.util.*;           // all types in java.util, not its subpackages
 
 :::
 
-- **Module import declarations** `import module` import all packages exported by a module.
+- **Module import declarations** `import module` import all packages exported by a module. See [Modules](#modules).
 
 ::: details since Java 25
 
@@ -1449,6 +1449,41 @@ module com.example.badminton {
   exports com.example.badminton.api;    // only this package is visible to other modules
   opens com.example.badminton.model;    // allows deep reflection, ex. by JSON libraries
 }
+```
+
+:::
+
+- **Packages vs modules**: a package only names classes; a module also hides packages and checks dependencies.
+
+::: details since Java 9
+
+```java
+// without modules: every public type is visible, dependencies are found at run time
+com.example.badminton.internal.Umpire umpire;  // compiles, no import needed
+// missing JAR on the classpath → NoClassDefFoundError mid-match
+
+// module-info.java
+module com.example.badminton {
+  exports com.example.badminton.api;  // internal stays hidden
+}
+
+// Match.java in com.example.badminton, without `requires java.sql`
+import java.sql.Timestamp;  // error: package java.sql is not visible
+// missing module → fails at startup, not mid-match
+```
+
+:::
+
+- **Module import declarations** `import module` import more than `.*` but rank lower.
+
+::: details since Java 25
+
+```java
+import module java.base;     // java.util, java.util.function, java.io, ...
+import module java.desktop;  // java.awt, ... + java.xml via `requires transitive`
+import java.util.List;       // single-type > .* > module, so it beats java.awt.List
+
+List<String> players = new ArrayList<>();
 ```
 
 :::
