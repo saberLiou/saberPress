@@ -882,8 +882,23 @@ protected void finalize() {} // deprecated
 ::: details since Java 9
 
 ```java
-Cleaner cleaner = Cleaner.create();
-cleaner.register(booking, () -> System.out.println("court released"));
+class CourtBooking implements AutoCloseable {
+  private static final Cleaner CLEANER = Cleaner.create();
+  private final Cleaner.Cleanable cleanable;
+
+  CourtBooking() {
+    // the action must not capture `this`, or the booking never becomes unreachable
+    cleanable = CLEANER.register(this, () -> System.out.println("release the court"));
+  }
+
+  @Override
+  public void close() {
+    cleanable.clean(); // runs the action now, at most once
+  }
+}
+
+try (var booking = new CourtBooking()) {} // close() releases now
+new CourtBooking();                       // forgot close(): Cleaner releases after GC, as a safety net
 ```
 
 :::
