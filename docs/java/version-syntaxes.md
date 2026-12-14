@@ -9,6 +9,9 @@ next: false
   - Major versions before Java 5 are written as `1.x` (ex. Java 1.2), the version scheme at that time.
 - Deprecated syntaxes and APIs are titled with the version they were introduced (`since Java X to Y` once removed in Java Y), and list their lifecycle in the point: **deprecated** (still works, warns) → **marked for removal** (`@Deprecated(forRemoval = true)`, will be removed) → **removed** (no longer compiles).
 - Units about libraries and tools rather than the language are left out: Dependency Injection, Build Tools, Web Frameworks, Database Access, Logging Frameworks and Testing.
+- Examples follow badminton rules:
+  - **Rally point scoring**: every rally scores a point; a game is won at 21 points with a 2-point lead, or by the side reaching 30 first (at 29-29); a match is the best of 3 games.
+  - **Service court**: the server serves from the right service court when their score is even, and from the left when it is odd.
 
 ## Learn the Basics
 
@@ -19,10 +22,10 @@ next: false
 ::: details since Java 1.0
 
 ```java
-// Hello.java: file name must match the public class name
-public class Hello {
+// Match.java: file name must match the public class name
+public class Match {
   public static void main(String[] args) {
-    System.out.println("Hello, World!");
+    System.out.println("Love all, play!"); // the umpire's call to start a match
   }
 }
 ```
@@ -35,10 +38,10 @@ public class Hello {
 ::: details since Java 25
 
 ```java
-// Hello.java
+// Match.java
 void main() {
-  String name = IO.readln("Name: ");
-  IO.println("Hello, " + name + "!");
+  String server = IO.readln("Server: ");
+  IO.println(server + " to serve, love all, play!");
 }
 ```
 
@@ -51,8 +54,8 @@ void main() {
 ::: details since Java 1.0
 
 ```sh
-javac Hello.java # writes Hello.class
-java Hello       # runs the class, not the file
+javac Match.java # writes Match.class
+java Match       # runs the class, not the file
 ```
 
 :::
@@ -63,8 +66,8 @@ java Hello       # runs the class, not the file
 
 ```sh
 jshell
-jshell> 1 + 1
-$1 ==> 2
+jshell> 19 % 2 == 0 ? "right" : "left" // service court of a server with 19 points
+$1 ==> "left"
 ```
 
 :::
@@ -75,9 +78,9 @@ $1 ==> 2
 ::: details since Java 1.0 to 26
 
 ```java
-public class HelloApplet extends java.applet.Applet {
+public class ScoreboardApplet extends java.applet.Applet {
   public void paint(java.awt.Graphics g) {
-    g.drawString("Hello, World!", 20, 20);
+    g.drawString("21 - 19", 20, 20);
   }
 }
 ```
@@ -89,7 +92,7 @@ public class HelloApplet extends java.applet.Applet {
 ::: details since Java 11
 
 ```sh
-java Hello.java # no .class file written
+java Match.java # no .class file written
 ```
 
 :::
@@ -99,7 +102,7 @@ java Hello.java # no .class file written
 ::: details since Java 22
 
 ```sh
-java Main.java # Main.java may use classes in other .java files of the same directory tree
+java Match.java # Match.java may use Player.java, Score.java, ... in the same directory tree
 ```
 
 :::
@@ -111,13 +114,13 @@ java Main.java # Main.java may use classes in other .java files of the same dire
 ::: details since Java 1.0
 
 ```java
-int i = 42;
-long l = 42L;
-double d = 3.14;
-float f = 3.14f;
-char c = 'A';        // UTF-16 code unit
-boolean b = true;
-String s = "text";   // reference type
+int score = 21;
+long totalRallies = 1520L;
+double courtLength = 13.40;   // meters
+float shuttleWeight = 5.05f;  // grams
+char serviceCourt = 'R';      // UTF-16 code unit: R for right, L for left
+boolean isLet = false;
+String player = "saberLiou";  // reference type
 ```
 
 :::
@@ -127,8 +130,8 @@ String s = "text";   // reference type
 ::: details since Java 7
 
 ```java
-int mask = 0b1010;
-long million = 1_000_000L;
+int feathers = 0b1_0000;      // 16 feathers on a shuttlecock
+long viewers = 1_000_000L;
 ```
 
 :::
@@ -139,8 +142,8 @@ long million = 1_000_000L;
 ::: details since Java 10
 
 ```java
-var list = new ArrayList<String>(); // inferred as ArrayList<String>
-var x;                              // error: cannot infer type without an initializer
+var players = new ArrayList<String>(); // inferred as ArrayList<String>
+var score;                             // error: cannot infer type without an initializer
 ```
 
 :::
@@ -152,15 +155,15 @@ var x;                              // error: cannot infer type without an initi
 ::: details since Java 1.0
 
 ```java
-int count = 0;
+int score = 0;
 {
-  int count = 1; // error: variable count is already defined
-  int inner = 2;
+  int score = 1;  // error: variable score is already defined
+  int rally = 2;
 }
-inner++;         // error: cannot find symbol
+rally++;          // error: cannot find symbol
 
-int x;
-x++;             // error: variable x might not have been initialized
+int points;
+points++;         // error: variable points might not have been initialized
 ```
 
 :::
@@ -170,9 +173,9 @@ x++;             // error: variable x might not have been initialized
 ::: details since Java 8
 
 ```java
-String prefix = "> ";
-list.forEach(s -> System.out.println(prefix + s)); // prefix is effectively final
-prefix = "# "; // makes the lambda above an error: prefix is no longer effectively final
+String court = "Court 1: ";
+players.forEach(p -> System.out.println(court + p)); // court is effectively final
+court = "Court 2: "; // makes the lambda above an error: court is no longer effectively final
 ```
 
 :::
@@ -183,7 +186,7 @@ prefix = "# "; // makes the lambda above an error: prefix is no longer effective
 ::: details since Java 1.0 to 9
 
 ```java
-int _ = 1; // Java 8: warning, Java 9 to 21: error: as of release 9, '_' is a keyword; Java 22+: unnamed variable
+int _ = 21; // Java 8: warning, Java 9 to 21: error: as of release 9, '_' is a keyword; Java 22+: unnamed variable
 ```
 
 :::
@@ -193,7 +196,7 @@ int _ = 1; // Java 8: warning, Java 9 to 21: error: as of release 9, '_' is a ke
 ::: details since Java 11
 
 ```java
-BiFunction<String, String, String> join = (@NonNull var a, @NonNull var b) -> a + b;
+BiFunction<String, String, String> pair = (@NonNull var a, @NonNull var b) -> a + " / " + b; // a doubles pair
 ```
 
 :::
@@ -206,11 +209,11 @@ BiFunction<String, String, String> join = (@NonNull var a, @NonNull var b) -> a 
 try {
   Integer.parseInt(input);
 } catch (NumberFormatException _) {
-  System.out.println("not a number");
+  System.out.println("score must be a number");
 }
 
-for (var _ : list) {
-  total++;
+for (var _ : rallies) {
+  totalRallies++;
 }
 ```
 
@@ -223,9 +226,9 @@ for (var _ : list) {
 ::: details since Java 1.0
 
 ```java
-int i = 300;
-long l = i;           // widening, implicit
-byte b = (byte) i;    // narrowing, explicit: 44, overflowed
+int smashSpeed = 300;                 // km/h
+long speed = smashSpeed;              // widening, implicit
+byte overflowed = (byte) smashSpeed;  // narrowing, explicit: 44, overflowed
 ```
 
 :::
@@ -235,7 +238,7 @@ byte b = (byte) i;    // narrowing, explicit: 44, overflowed
 ::: details since Java 5
 
 ```java
-Integer boxed = 42;   // autoboxing
+Integer boxed = 21;   // autoboxing
 int unboxed = boxed;  // unboxing, NullPointerException if boxed is null
 ```
 
@@ -247,9 +250,9 @@ int unboxed = boxed;  // unboxing, NullPointerException if boxed is null
 ::: details since Java 1.0
 
 ```java
-Integer a = new Integer(1);  // deprecated
-Integer b = Integer.valueOf(1); // since Java 5
-Integer c = 1;               // since Java 5: autoboxing, calls valueOf()
+Integer a = new Integer(21);     // deprecated
+Integer b = Integer.valueOf(21); // since Java 5
+Integer c = 21;                  // since Java 5: autoboxing, calls valueOf()
 ```
 
 :::
@@ -259,15 +262,15 @@ Integer c = 1;               // since Java 5: autoboxing, calls valueOf()
 ::: details since Java 16
 
 ```java
-Object obj = "hello";
-if (obj instanceof String s && !s.isEmpty()) {
-  System.out.println(s.length());
+Object call = "OUT";
+if (call instanceof String c && !c.isEmpty()) {
+  System.out.println("line judge calls " + c);
 }
 
 // before Java 16
-if (obj instanceof String) {
-  String s = (String) obj;
-  System.out.println(s.length());
+if (call instanceof String) {
+  String c = (String) call;
+  System.out.println("line judge calls " + c);
 }
 ```
 
@@ -280,11 +283,11 @@ if (obj instanceof String) {
 ::: details since Java 1.0
 
 ```java
-String a = "hi";
-String b = new String("hi");
-a == b;        // false: different objects
-a.equals(b);   // true
-a.toUpperCase(); // returns a new String, a is still "hi"
+String a = "smash";
+String b = new String("smash");
+a == b;          // false: different objects
+a.equals(b);     // true
+a.toUpperCase(); // returns a new String "SMASH", a is still "smash"
 ```
 
 :::
@@ -294,11 +297,12 @@ a.toUpperCase(); // returns a new String, a is still "hi"
 ::: details since Java 5
 
 ```java
-StringBuilder sb = new StringBuilder();
-for (int i = 0; i < 3; i++) {
-  sb.append(i).append(',');
+String[] rally = {"serve", "clear", "drop", "smash"};
+StringBuilder log = new StringBuilder();
+for (String shot : rally) {
+  log.append(shot).append(',');
 }
-sb.toString(); // "0,1,2,"
+log.toString(); // "serve,clear,drop,smash,"
 ```
 
 :::
@@ -308,8 +312,8 @@ sb.toString(); // "0,1,2,"
 ::: details since Java 8
 
 ```java
-String.join("-", "a", "b", "c");       // "a-b-c"
-"hello".chars().filter(c -> c == 'l').count(); // 2
+String.join(" / ", "saberLiou", "Jeffrey");      // "saberLiou / Jeffrey": a doubles pair
+"smash".chars().filter(c -> c == 's').count(); // 2
 ```
 
 :::
@@ -319,10 +323,10 @@ String.join("-", "a", "b", "c");       // "a-b-c"
 ::: details since Java 11
 
 ```java
-"  ".isBlank();      // true
-" hi ".strip();      // "hi", Unicode-aware unlike trim()
-"ab".repeat(3);      // "ababab"
-"a\nb".lines();      // Stream<String> of "a", "b"
+"  ".isBlank();          // true
+" saberLiou ".strip();   // "saberLiou", Unicode-aware unlike trim()
+"Let! ".repeat(2);        // "Let! Let! "
+"21-19\n21-17".lines();  // Stream<String> of "21-19", "21-17"
 ```
 
 :::
@@ -332,11 +336,12 @@ String.join("-", "a", "b", "c");       // "a-b-c"
 ::: details since Java 15
 
 ```java
-String json = """
+String scoreboard = """
     {
-      "name": "%s"
+      "server": "%s",
+      "score": "%d-%d"
     }
-    """.formatted("saber");
+    """.formatted("saberLiou", 20, 18);
 ```
 
 :::
@@ -348,10 +353,11 @@ String json = """
 ::: details since Java 1.0
 
 ```java
-7 / 2;                     // 3
--7 % 3;                    // -1
+21 / 2;                    // 10: the interval comes when the leading score reaches 11
+19 % 2;                    // 1: odd score, serve from the left service court
+-7 % 2;                    // -1
 Integer.MAX_VALUE + 1;     // -2147483648: overflowed silently
-0.1 + 0.2;                 // 0.30000000000000004
+400.0 / 3;                 // 133.33333333333334: court fee split by 3 players
 ```
 
 :::
@@ -361,8 +367,8 @@ Integer.MAX_VALUE + 1;     // -2147483648: overflowed silently
 ::: details since Java 1.1
 
 ```java
-new BigDecimal("0.1").add(new BigDecimal("0.2")); // 0.3
-new BigDecimal(0.1);                              // 0.1000000000000000055511151231257827...: use the String constructor
+new BigDecimal("400").divide(new BigDecimal("3"), 2, RoundingMode.HALF_UP); // 133.33: court fee per player, RoundingMode since Java 5
+new BigDecimal("400").divide(new BigDecimal("3")); // ArithmeticException: non-terminating decimal
 ```
 
 :::
@@ -373,7 +379,8 @@ new BigDecimal(0.1);                              // 0.1000000000000000055511151
 
 ```java
 Math.addExact(Integer.MAX_VALUE, 1); // ArithmeticException
-Math.floorMod(-7, 3);                // 2
+Math.floorMod(-1, 4);                // 3: the player before player 0, in a rotation of 4 doubles players
+-1 % 4;                              // -1
 ```
 
 :::
@@ -384,8 +391,8 @@ Math.floorMod(-7, 3);                // 2
 ::: details since Java 1.2
 
 ```java
-strictfp double area(double r) { // Java 17+: warning: as of release 17, all floating-point expressions are evaluated strictly
-  return Math.PI * r * r;
+strictfp double flightTime(double distance, double speed) { // Java 17+: warning: as of release 17, all floating-point expressions are evaluated strictly
+  return distance / speed;
 }
 ```
 
@@ -396,7 +403,7 @@ strictfp double area(double r) { // Java 17+: warning: as of release 17, all flo
 ::: details since Java 21
 
 ```java
-Math.clamp(150, 0, 100); // 100
+Math.clamp(40, 18, 35); // 35: string tension in lbs, kept within 18 to 35
 ```
 
 :::
@@ -408,11 +415,11 @@ Math.clamp(150, 0, 100); // 100
 ::: details since Java 1.0
 
 ```java
-int[] nums = new int[3];            // [0, 0, 0]
-int[] primes = {2, 3, 5, 7};
-int[][] grid = new int[2][3];       // array of arrays
-primes.length;                      // 4: a field, not a method
-System.out.println(primes);         // [I@1b6d3586: type and hash, not elements
+int[] scores = new int[3];          // [0, 0, 0]: points in each of 3 games
+int[] games = {21, 19, 21};
+int[][] serviceCourts = new int[2][2]; // 2 sides × 2 service courts
+games.length;                       // 3: a field, not a method
+System.out.println(games);          // [I@1b6d3586: type and hash, not elements
 ```
 
 :::
@@ -422,9 +429,9 @@ System.out.println(primes);         // [I@1b6d3586: type and hash, not elements
 ::: details since Java 1.2
 
 ```java
-Arrays.sort(primes);
-Arrays.fill(nums, -1);              // [-1, -1, -1]
-List<String> list = Arrays.asList("a", "b"); // fixed-size list backed by the array
+Arrays.sort(games);                 // [19, 21, 21]
+Arrays.fill(scores, -1);            // [-1, -1, -1]: games not played yet
+List<String> pair = Arrays.asList("saberLiou", "Jeffrey"); // fixed-size list backed by the array
 ```
 
 :::
@@ -434,7 +441,7 @@ List<String> list = Arrays.asList("a", "b"); // fixed-size list backed by the ar
 ::: details since Java 5
 
 ```java
-Arrays.toString(primes); // "[2, 3, 5, 7]"
+Arrays.toString(games); // "[21, 19, 21]"
 ```
 
 :::
@@ -444,7 +451,7 @@ Arrays.toString(primes); // "[2, 3, 5, 7]"
 ::: details since Java 8
 
 ```java
-Arrays.stream(primes).sum(); // 17
+Arrays.stream(games).sum(); // 61: points won in the match
 ```
 
 :::
@@ -456,16 +463,16 @@ Arrays.stream(primes).sum(); // 17
 ::: details since Java 1.0
 
 ```java
-String grade = score >= 60 ? "pass" : "fail";
+String serviceCourt = score % 2 == 0 ? "right" : "left";
 
-switch (month) {
-  case 12:
+switch (gamesWon) {
+  case 0:
   case 1:
-  case 2:
-    System.out.println("winter");
+    System.out.println("match in progress");
     break;     // without break, falls through to the next case
-  default:
-    System.out.println("not winter");
+  case 2:
+    System.out.println("match won");
+    break;
 }
 ```
 
@@ -476,13 +483,16 @@ switch (month) {
 ::: details since Java 7
 
 ```java
-switch (day) {
-  case "SAT":
-  case "SUN":
-    System.out.println("weekend");
+switch (call) {
+  case "IN":
+    System.out.println("point");
+    break;
+  case "OUT":
+  case "NET":
+    System.out.println("fault");
     break;
   default:
-    System.out.println("weekday");
+    System.out.println("let");
 }
 ```
 
@@ -493,13 +503,14 @@ switch (day) {
 ::: details since Java 14
 
 ```java
-int length = switch (day) {
-  case "SAT", "SUN" -> 0;
-  case "WED" -> {
-    System.out.println("midweek");
-    yield 3;
+String decision = switch (call) {
+  case "IN" -> "point";
+  case "OUT", "NET" -> "fault";
+  case "LET" -> {
+    System.out.println("replay the rally");
+    yield "let";
   }
-  default -> day.length();
+  default -> "unknown";
 };
 ```
 
@@ -510,13 +521,13 @@ int length = switch (day) {
 ::: details since Java 21
 
 ```java
-String describe(Object obj) {
-  return switch (obj) {
-    case null -> "null";
-    case Integer i when i > 0 -> "positive int " + i;
-    case Integer i -> "int " + i;
-    case String s -> "string " + s;
-    default -> "other";
+String describe(Object shot) {
+  return switch (shot) {
+    case null -> "no shot";
+    case Integer speed when speed >= 300 -> "smash at " + speed + " km/h";
+    case Integer speed -> "drive at " + speed + " km/h";
+    case String name -> name;
+    default -> "unknown";
   };
 }
 ```
@@ -530,17 +541,18 @@ String describe(Object obj) {
 ::: details since Java 1.0
 
 ```java
-outer:
-for (int i = 0; i < 3; i++) {
-  for (int j = 0; j < 3; j++) {
-    if (j == 2) continue outer;
-    if (i == 2) break outer;
+match:
+for (int game = 1; game <= 3; game++) {
+  for (int rally = 1; ; rally++) {
+    if (isLet(game, rally)) continue;     // replay: no point awarded
+    if (isGameOver(game)) continue match; // next game
+    if (isRetired(game)) break match;     // a player retires: the match ends
   }
 }
 
 do {
-  line = reader.readLine();
-} while (line != null);
+  score = playRally(score);
+} while (!isGameOver(score));
 ```
 
 :::
@@ -550,8 +562,8 @@ do {
 ::: details since Java 5
 
 ```java
-for (String name : names) {
-  System.out.println(name);
+for (String player : players) {
+  System.out.println(player);
 }
 ```
 
@@ -562,8 +574,8 @@ for (String name : names) {
 ::: details since Java 8
 
 ```java
-names.forEach(System.out::println);
-IntStream.range(0, 3).forEach(i -> System.out.println(i)); // 0, 1, 2
+players.forEach(System.out::println);
+IntStream.range(1, 4).forEach(game -> System.out.println("Game " + game)); // Game 1, Game 2, Game 3
 ```
 
 :::
@@ -578,17 +590,17 @@ IntStream.range(0, 3).forEach(i -> System.out.println(i)); // 0, 1, 2
 ::: details since Java 1.0
 
 ```java
-public class Point {
-  private int x;
-  private int y;
+public class Player {
+  private String name;
+  private int ranking;
 
-  public Point(int x, int y) {
-    this.x = x;
-    this.y = y;
+  public Player(String name, int ranking) {
+    this.name = name;
+    this.ranking = ranking;
   }
 }
 
-Point p = new Point(1, 2);
+Player saber = new Player("saberLiou", 1);
 ```
 
 :::
@@ -600,15 +612,15 @@ Point p = new Point(1, 2);
 ::: details since Java 1.0
 
 ```java
-class Counter {
-  int count; // 0 by default
+class Scoreboard {
+  int points; // 0 by default: love
 
-  void increment() {
-    count++;
+  void winRally() {
+    points++;
   }
 
-  int get() {
-    return count;
+  int getPoints() {
+    return points;
   }
 }
 ```
@@ -620,14 +632,14 @@ class Counter {
 ::: details since Java 5
 
 ```java
-int sum(int... nums) {
+int totalPoints(int... games) {
   int total = 0;
-  for (int n : nums) total += n;
+  for (int points : games) total += points;
   return total;
 }
 
-sum(1, 2, 3); // 6
-sum();        // 0
+totalPoints(21, 21);     // 42: won in 2 games
+totalPoints(21, 19, 21); // 61: won in 3 games
 ```
 
 :::
@@ -639,13 +651,13 @@ sum();        // 0
 ::: details since Java 1.0
 
 ```java
-package com.example.shop;
+package com.example.badminton;
 
-public class Order {
-  public String id;        // everywhere
-  protected double total;  // com.example.shop + subclasses
-  int items;               // com.example.shop only
-  private String secret;   // Order only
+public class Match {
+  public String id;            // everywhere
+  protected int[] scores;      // com.example.badminton + subclasses
+  int courtNumber;             // com.example.badminton only
+  private String umpireNote;   // Match only
 }
 ```
 
@@ -657,8 +669,8 @@ public class Order {
 
 ```java
 // module-info.java
-module com.example.shop {
-  exports com.example.shop;  // public types in com.example.shop.internal stay hidden
+module com.example.badminton {
+  exports com.example.badminton;  // public types in com.example.badminton.internal stay hidden
 }
 ```
 
@@ -671,20 +683,21 @@ module com.example.shop {
 ::: details since Java 1.0
 
 ```java
-class Config {
-  static int instances = 0;
-  static final String VERSION = "1.0"; // constant
+class Game {
+  static int gamesPlayed = 0;
+  static final int POINTS_TO_WIN = 21; // constants
+  static final int MAX_POINTS = 30;
 
-  Config() {
-    instances++;
+  Game() {
+    gamesPlayed++;
   }
 
-  static String describe() {
-    return "v" + VERSION; // cannot access instance members here
+  static String rules() {
+    return "first to " + POINTS_TO_WIN + ", capped at " + MAX_POINTS; // cannot access instance members here
   }
 }
 
-Config.describe();
+Game.rules();
 ```
 
 :::
@@ -694,9 +707,9 @@ Config.describe();
 ::: details since Java 5
 
 ```java
-import static java.lang.Math.PI;
+import static com.example.badminton.Game.POINTS_TO_WIN;
 
-double area = PI * r * r;
+boolean reached = score >= POINTS_TO_WIN;
 ```
 
 :::
@@ -706,9 +719,9 @@ double area = PI * r * r;
 ::: details since Java 16
 
 ```java
-class Outer {
-  class Inner {
-    static int created = 0; // error before Java 16
+class Tournament {
+  class Match {
+    static int played = 0; // error before Java 16
   }
 }
 ```
@@ -722,12 +735,12 @@ class Outer {
 ::: details since Java 1.0
 
 ```java
-final List<String> names = new ArrayList<>();
-names.add("a");            // ok: mutates the object
-names = new ArrayList<>(); // error: cannot assign a value to final variable names
+final List<String> players = new ArrayList<>();
+players.add("saberLiou");      // ok: mutates the object
+players = new ArrayList<>();   // error: cannot assign a value to final variable players
 
-final class Money {}       // like String, cannot be extended
-class Euro extends Money {} // error: cannot inherit from final Money
+final class Shuttlecock {}     // like String, cannot be extended
+class FeatherShuttle extends Shuttlecock {} // error: cannot inherit from final Shuttlecock
 ```
 
 :::
@@ -737,8 +750,8 @@ class Euro extends Money {} // error: cannot inherit from final Money
 ::: details since Java 8
 
 ```java
-int base = 10;           // not declared final, but never reassigned
-Function<Integer, Integer> add = x -> x + base;
+int pointsToWin = 21;          // not declared final, but never reassigned
+Predicate<Integer> isGamePoint = score -> score == pointsToWin - 1;
 ```
 
 :::
@@ -750,22 +763,22 @@ Function<Integer, Integer> add = x -> x + base;
 ::: details since Java 1.1
 
 ```java
-class Outer {
-  private int value = 1;
+class Match {
+  private int score = 0;
 
-  static class StaticNested {}   // new Outer.StaticNested()
+  static class Rules {}          // new Match.Rules()
 
-  class Inner {                  // outer.new Inner()
-    int get() {
-      return value;              // accesses the outer instance
+  class Umpire {                 // match.new Umpire()
+    void callPoint() {
+      score++;                   // accesses the outer instance
     }
   }
 
-  void method() {
-    Runnable r = new Runnable() { // anonymous class
+  void start() {
+    Runnable announcer = new Runnable() { // anonymous class
       @Override
       public void run() {
-        System.out.println(value);
+        System.out.println("score: " + score);
       }
     };
   }
@@ -779,10 +792,10 @@ class Outer {
 ::: details since Java 16
 
 ```java
-void method() {
-  record Pair(int a, int b) {}
-  enum Color { RED, GREEN }
-  var pair = new Pair(1, 2);
+void play() {
+  record Rally(String winner, int shots) {}
+  enum Side { LEFT, RIGHT }
+  var rally = new Rally("saberLiou", 12);
 }
 ```
 
@@ -795,8 +808,8 @@ void method() {
 ::: details since Java 1.0
 
 ```java
-// src/com/example/app/Main.java
-package com.example.app;
+// src/com/example/badminton/Match.java
+package com.example.badminton;
 
 import java.util.List;
 import java.util.*;           // all types in java.util, not its subpackages
@@ -823,8 +836,8 @@ import module java.base;      // java.util, java.io, java.time, ...
 ::: details since Java 1.0
 
 ```java
-Point p = new Point(1, 2);
-p = null; // the Point is unreachable, collectable by the GC at any later time
+Shuttlecock shuttle = new Shuttlecock();
+shuttle = null; // a worn-out shuttle is unreachable, collectable by the GC at any later time
 ```
 
 :::
@@ -834,20 +847,20 @@ p = null; // the Point is unreachable, collectable by the GC at any later time
 ::: details since Java 7
 
 ```java
-class Connection implements AutoCloseable {
-  Connection() {
-    System.out.println("open");
+class CourtBooking implements AutoCloseable {
+  CourtBooking() {
+    System.out.println("book the court");
   }
 
   @Override
   public void close() {
-    System.out.println("close");
+    System.out.println("release the court");
   }
 }
 
-try (var conn = new Connection()) {
-  System.out.println("use");
-} // open → use → close, even if an exception is thrown
+try (var booking = new CourtBooking()) {
+  System.out.println("play");
+} // book → play → release, even if an exception is thrown
 ```
 
 :::
@@ -870,7 +883,7 @@ protected void finalize() {} // deprecated
 
 ```java
 Cleaner cleaner = Cleaner.create();
-cleaner.register(resource, () -> System.out.println("cleaned"));
+cleaner.register(booking, () -> System.out.println("court released"));
 ```
 
 :::
@@ -882,17 +895,20 @@ cleaner.register(resource, () -> System.out.println("cleaned"));
 ::: details since Java 1.0
 
 ```java
-class Person {
+class Player {
   String name;
 
-  Person(String name) {
+  Player(String name) {
     this.name = name;
   }
 }
 
-class Employee extends Person {
-  Employee(String name) {
+class DoublesPlayer extends Player {
+  String partner;
+
+  DoublesPlayer(String name, String partner) {
     super(name); // must be the first statement before Java 25
+    this.partner = partner;
   }
 }
 ```
@@ -904,10 +920,10 @@ class Employee extends Person {
 ::: details since Java 17
 
 ```java
-sealed class Vehicle permits Car, Truck {}
-final class Car extends Vehicle {}
-non-sealed class Truck extends Vehicle {}  // open again for extension
-class Bike extends Vehicle {}             // error: not allowed in the sealed hierarchy
+sealed class Shot permits Smash, Clear {}
+final class Smash extends Shot {}
+non-sealed class Clear extends Shot {}  // open again for extension
+class Serve extends Shot {}             // error: not allowed in the sealed hierarchy
 ```
 
 :::
@@ -917,9 +933,9 @@ class Bike extends Vehicle {}             // error: not allowed in the sealed hi
 ::: details since Java 25
 
 ```java
-class Employee extends Person {
-  Employee(String name, int age) {
-    if (age < 18) throw new IllegalArgumentException("too young");
+class JuniorPlayer extends Player {
+  JuniorPlayer(String name, int age) {
+    if (age >= 19) throw new IllegalArgumentException("juniors are under 19");
     super(name);
   }
 }
@@ -934,25 +950,23 @@ class Employee extends Person {
 ::: details since Java 1.0
 
 ```java
-abstract class Shape {
-  abstract double area();
+abstract class Match {
+  abstract int playersPerSide();
 
   String describe() {
-    return "area = " + area();
+    return playersPerSide() + " vs " + playersPerSide();
   }
 }
 
-class Square extends Shape {
-  double side = 2;
-
+class DoublesMatch extends Match {
   @Override
-  double area() {
-    return side * side;
+  int playersPerSide() {
+    return 2;
   }
 }
 
-new Shape();             // error: Shape is abstract
-new Square().describe(); // "area = 4.0"
+new Match();                    // error: Match is abstract
+new DoublesMatch().describe();  // "2 vs 2"
 ```
 
 :::
@@ -964,16 +978,16 @@ new Square().describe(); // "area = 4.0"
 ::: details since Java 1.0
 
 ```java
-class Account {
-  private double balance;
+class Score {
+  private int points;
 
-  public double getBalance() {
-    return balance;
+  public int getPoints() {
+    return points;
   }
 
-  public void deposit(double amount) {
-    if (amount <= 0) throw new IllegalArgumentException("amount must be positive");
-    balance += amount;
+  public void winRally() {
+    if (points == 30) throw new IllegalStateException("the game ends at 30");
+    points++;
   }
 }
 ```
@@ -985,9 +999,9 @@ class Account {
 ::: details since Java 16
 
 ```java
-record Money(String currency, long cents) {}
+record Score(int server, int receiver) {}
 
-new Money("TWD", 100).cents(); // 100, no setter
+new Score(21, 19).server(); // 21, no setter
 ```
 
 :::
@@ -999,12 +1013,12 @@ new Money("TWD", 100).cents(); // 100, no setter
 ::: details since Java 1.0
 
 ```java
-interface Flyable { void fly(); }
-interface Swimmable { void swim(); }
+interface Server { void serve(); }
+interface Receiver { void receive(); }
 
-class Duck implements Flyable, Swimmable {
-  public void fly() {}
-  public void swim() {}
+class SinglesPlayer implements Server, Receiver {
+  public void serve() {}
+  public void receive() {}
 }
 ```
 
@@ -1015,19 +1029,19 @@ class Duck implements Flyable, Swimmable {
 ::: details since Java 8
 
 ```java
-interface Greeter {
-  String name();
+interface Umpire {
+  String court();
 
-  default String greet() {
-    return "Hello, " + name();
+  default String start() {
+    return court() + ": love all, play";
   }
 
-  static Greeter of(String name) {
-    return () -> name;
+  static Umpire of(String court) {
+    return () -> court;
   }
 }
 
-Greeter.of("saber").greet(); // "Hello, saber"
+Umpire.of("Court 1").start(); // "Court 1: love all, play"
 ```
 
 :::
@@ -1037,15 +1051,19 @@ Greeter.of("saber").greet(); // "Hello, saber"
 ::: details since Java 9
 
 ```java
-interface Greeter {
-  String name();
+interface Umpire {
+  String court();
 
-  default String greet() {
-    return prefix() + name();
+  default String start() {
+    return prefix() + "love all, play";
+  }
+
+  default String interval() {
+    return prefix() + "interval";
   }
 
   private String prefix() {
-    return "Hello, ";
+    return court() + ": ";
   }
 }
 ```
@@ -1057,9 +1075,10 @@ interface Greeter {
 ::: details since Java 17
 
 ```java
-sealed interface Shape permits Circle, Square {}
-record Circle(double radius) implements Shape {}
-record Square(double side) implements Shape {}
+sealed interface Shot permits Smash, Drop, Clear {}
+record Smash(int speed) implements Shot {}
+record Drop(boolean sliced) implements Shot {}
+record Clear(boolean attacking) implements Shot {}
 ```
 
 :::
@@ -1071,25 +1090,25 @@ record Square(double side) implements Shape {}
 ::: details since Java 1.0
 
 ```java
-class QueryBuilder {
-  private final StringBuffer sql = new StringBuffer("SELECT * FROM users");
+class MatchBuilder {
+  private final StringBuffer summary = new StringBuffer("Singles");
 
-  QueryBuilder where(String condition) {
-    sql.append(" WHERE ").append(condition); // StringBuffer chains too
+  MatchBuilder between(String a, String b) {
+    summary.append(": ").append(a).append(" vs ").append(b); // StringBuffer chains too
     return this;
   }
 
-  QueryBuilder limit(int n) {
-    sql.append(" LIMIT ").append(n);
+  MatchBuilder bestOf(int games) {
+    summary.append(", best of ").append(games);
     return this;
   }
 
   String build() {
-    return sql.toString();
+    return summary.toString();
   }
 }
 
-new QueryBuilder().where("age > 18").limit(10).build();
+new MatchBuilder().between("saberLiou", "Jeffrey").bestOf(3).build(); // "Singles: saberLiou vs Jeffrey, best of 3"
 ```
 
 :::
@@ -1102,27 +1121,26 @@ new QueryBuilder().where("age > 18").limit(10).build();
 ::: details since Java 5
 
 ```java
-enum Planet {
-  MERCURY(3.303e+23),
-  EARTH(5.976e+24);
+enum Event {
+  MS(1), WS(1), MD(2), WD(2), XD(2); // men's / women's singles, men's / women's / mixed doubles
 
-  private final double mass;
+  private final int playersPerSide;
 
-  Planet(double mass) {
-    this.mass = mass;
+  Event(int playersPerSide) {
+    this.playersPerSide = playersPerSide;
   }
 
-  double mass() {
-    return mass;
+  int playersPerSide() {
+    return playersPerSide;
   }
 }
 
-Planet.valueOf("EARTH").mass();
-for (Planet p : Planet.values()) {}
+Event.valueOf("XD").playersPerSide(); // 2
+for (Event e : Event.values()) {}
 
-switch (planet) {
-  case MERCURY: System.out.println("closest"); break; // constant without Planet.
-  case EARTH: System.out.println("home"); break;
+switch (event) {
+  case MS: case WS: System.out.println("singles court: 5.18 m wide"); break; // constant without Event.
+  default: System.out.println("doubles court: 6.10 m wide");
 }
 ```
 
@@ -1136,16 +1154,18 @@ switch (planet) {
 ::: details since Java 16
 
 ```java
-record Point(int x, int y) {
-  Point { // compact constructor
-    if (x < 0 || y < 0) throw new IllegalArgumentException("negative");
+record Score(int server, int receiver) {
+  Score { // compact constructor
+    if (server < 0 || server > 30 || receiver < 0 || receiver > 30) {
+      throw new IllegalArgumentException("a score is between 0 and 30");
+    }
   }
 }
 
-var p = new Point(1, 2);
-p.x();                     // 1: accessor without `get`
-p.equals(new Point(1, 2)); // true: compares fields
-p.toString();              // "Point[x=1, y=2]"
+var score = new Score(21, 19);
+score.server();                      // 21: accessor without `get`
+score.equals(new Score(21, 19));     // true: compares fields
+score.toString();                    // "Score[server=21, receiver=19]"
 ```
 
 :::
@@ -1155,14 +1175,16 @@ p.toString();              // "Point[x=1, y=2]"
 ::: details since Java 21
 
 ```java
-if (obj instanceof Point(int x, int y)) {
-  System.out.println(x + y);
+if (obj instanceof Score(int server, int receiver)) {
+  System.out.println(server + "-" + receiver);
 }
 
-double area(Shape shape) {
-  return switch (shape) { // exhaustive over the sealed Shape: no default needed
-    case Circle(double r) -> Math.PI * r * r;
-    case Square(double s) -> s * s;
+String describe(Shot shot) {
+  return switch (shot) { // exhaustive over the sealed Shot: no default needed
+    case Smash(int speed) when speed >= 400 -> "killer smash";
+    case Smash(int speed) -> "smash";
+    case Drop(boolean sliced) -> sliced ? "sliced drop" : "drop";
+    case Clear(boolean attacking) -> attacking ? "attacking clear" : "defensive clear";
   };
 }
 ```
@@ -1176,13 +1198,13 @@ double area(Shape shape) {
 ::: details since Java 1.0
 
 ```java
-class Printer {
-  void print(int n) {}
-  void print(String s) {}  // overloading
+class Scoreboard {
+  void show(int points) {}
+  void show(String call) {}  // overloading
 }
 
-class ColorPrinter extends Printer {
-  void print(String s) {}  // overriding
+class LedScoreboard extends Scoreboard {
+  void show(String call) {}  // overriding
 }
 ```
 
@@ -1193,20 +1215,20 @@ class ColorPrinter extends Printer {
 ::: details since Java 5
 
 ```java
-class Printer {
-  Printer copy() {
-    return new Printer();
+class Shuttlecock {
+  Shuttlecock replace() {
+    return new Shuttlecock();
   }
 }
 
-class ColorPrinter extends Printer {
+class FeatherShuttle extends Shuttlecock {
   @Override
-  ColorPrinter copy() {    // covariant return type
-    return new ColorPrinter();
+  FeatherShuttle replace() {   // covariant return type
+    return new FeatherShuttle();
   }
 
   @Override
-  void print(long n) {}    // error: method does not override a method from its superclass
+  void replace(int count) {}   // error: method does not override a method from its superclass
 }
 ```
 
@@ -1219,12 +1241,12 @@ class ColorPrinter extends Printer {
 ::: details since Java 1.0
 
 ```java
-class Codes {
-  static final Map<String, Integer> CODES = new HashMap<>();
+class Rules {
+  static final Map<String, Integer> POINTS = new HashMap<>();
 
   static {
-    CODES.put("OK", 200);
-    CODES.put("NOT_FOUND", 404);
+    POINTS.put("TO_WIN", 21);
+    POINTS.put("MAX", 30);
   }
 }
 ```
@@ -1236,13 +1258,13 @@ class Codes {
 ::: details since Java 1.1
 
 ```java
-class Demo {
+class Match {
   {
-    System.out.println("1. instance initializer");
+    System.out.println("1. toss to choose service or side");
   }
 
-  Demo() {
-    System.out.println("2. constructor");
+  Match() {
+    System.out.println("2. love all, play");
   }
 }
 ```
@@ -1256,22 +1278,22 @@ class Demo {
 ::: details since Java 1.0
 
 ```java
-class Animal {
-  String name = "animal";
-  static String kind() { return "animal"; }
-  String sound() { return "..."; }
+class Player {
+  String event = "singles";
+  static String sport() { return "badminton"; }
+  String serve() { return "long serve"; }
 }
 
-class Dog extends Animal {
-  String name = "dog";
-  static String kind() { return "dog"; } // hides, not overrides
-  String sound() { return "woof"; }
+class DoublesPlayer extends Player {
+  String event = "doubles";
+  static String sport() { return "doubles badminton"; } // hides, not overrides
+  String serve() { return "short serve"; }
 }
 
-Animal a = new Dog();
-a.sound(); // "woof": dynamic binding
-a.kind();  // "animal": static binding, should be written as Animal.kind()
-a.name;    // "animal": fields are not polymorphic
+Player p = new DoublesPlayer();
+p.serve(); // "short serve": dynamic binding
+p.sport(); // "badminton": static binding, should be written as Player.sport()
+p.event;   // "singles": fields are not polymorphic
 ```
 
 :::
@@ -1284,17 +1306,17 @@ a.name;    // "animal": fields are not polymorphic
 ::: details since Java 1.0
 
 ```java
-void reassign(StringBuffer sb) {
-  sb = new StringBuffer("new"); // only the local copy of the reference changes
+void reassign(StringBuffer rallyLog) {
+  rallyLog = new StringBuffer("new rally"); // only the local copy of the reference changes
 }
 
-void mutate(StringBuffer sb) {
-  sb.append("!");               // mutates the object the caller also refers to
+void mutate(StringBuffer rallyLog) {
+  rallyLog.append(", smash");               // mutates the object the caller also refers to
 }
 
-StringBuffer sb = new StringBuffer("hi");
-reassign(sb); // sb is still "hi"
-mutate(sb);   // sb is now "hi!"
+StringBuffer rallyLog = new StringBuffer("serve");
+reassign(rallyLog); // still "serve"
+mutate(rallyLog);   // now "serve, smash"
 ```
 
 :::
@@ -1306,16 +1328,16 @@ mutate(sb);   // sb is now "hi!"
 ::: details since Java 1.0
 
 ```java
-String read(String file) throws IOException { // checked: callers must handle it
+String readScore(String file) throws IOException { // checked: callers must handle it
   BufferedReader reader = new BufferedReader(new FileReader(file));
   try {
     return reader.readLine();
   } finally {
-    reader.close();                           // always runs
+    reader.close();                                // always runs
   }
 }
 
-Integer.parseInt("x"); // unchecked NumberFormatException: no throws needed
+Integer.parseInt("21-19"); // unchecked NumberFormatException: no throws needed
 ```
 
 :::
@@ -1326,7 +1348,7 @@ Integer.parseInt("x"); // unchecked NumberFormatException: no throws needed
 
 ```java
 try (var reader = Files.newBufferedReader(path)) {
-  Integer.parseInt(reader.readLine());
+  int points = Integer.parseInt(reader.readLine());
 } catch (IOException | NumberFormatException e) {
   System.err.println(e.getMessage());
 }
@@ -1354,18 +1376,18 @@ try (reader) {
 ::: details since Java 8
 
 ```java
-Comparator<String> byLength = (a, b) -> Integer.compare(a.length(), b.length());
-Comparator<String> byLength2 = Comparator.comparingInt(String::length); // method reference
+Comparator<Player> byRanking = (a, b) -> Integer.compare(a.ranking(), b.ranking());
+Comparator<Player> byRanking2 = Comparator.comparingInt(Player::ranking); // method reference
 
-Runnable task = () -> System.out.println("run");
-Function<String, Integer> parse = Integer::parseInt; // static method
-Supplier<List<String>> newList = ArrayList::new;     // constructor
+Runnable interval = () -> System.out.println("interval: 60 seconds");
+Function<String, Integer> parse = Integer::parseInt;  // static method
+Supplier<List<String>> newSquad = ArrayList::new;     // constructor
 
 // before Java 8: anonymous class
 Runnable old = new Runnable() {
   @Override
   public void run() {
-    System.out.println("run");
+    System.out.println("interval: 60 seconds");
   }
 };
 ```
@@ -1381,17 +1403,17 @@ Runnable old = new Runnable() {
 ```java
 @Retention(RetentionPolicy.RUNTIME) // available to reflection
 @Target(ElementType.METHOD)
-@interface Route {
+@interface Scoring {
   String value();
-  String method() default "GET";
+  int pointsToWin() default 21;
 }
 
-class Controller {
-  @Route("/users")
-  void list() {}
+class Game {
+  @Scoring("rally point")
+  void play() {}
 }
 
-Controller.class.getDeclaredMethod("list").getAnnotation(Route.class).value(); // "/users"
+Game.class.getDeclaredMethod("play").getAnnotation(Scoring.class).pointsToWin(); // 21
 ```
 
 :::
@@ -1401,15 +1423,15 @@ Controller.class.getDeclaredMethod("list").getAnnotation(Route.class).value(); /
 ::: details since Java 8
 
 ```java
-@Repeatable(Schedules.class)
-@interface Schedule { String cron(); }
-@interface Schedules { Schedule[] value(); }
+@Repeatable(Sessions.class)
+@interface Session { String day(); }
+@interface Sessions { Session[] value(); }
 
-@Schedule(cron = "0 0 * * *")
-@Schedule(cron = "0 12 * * *")
-void report() {}
+@Session(day = "TUE")
+@Session(day = "THU")
+void training() {}
 
-List<@NonNull String> names; // type annotation
+List<@NonNull String> players; // type annotation
 ```
 
 :::
@@ -1422,10 +1444,10 @@ List<@NonNull String> names; // type annotation
 
 ```java
 // src/module-info.java
-module com.example.app {
-  requires java.net.http;           // dependency on another module
-  exports com.example.app.api;      // only this package is visible to other modules
-  opens com.example.app.model;      // allows deep reflection, ex. by JSON libraries
+module com.example.badminton {
+  requires java.net.http;               // dependency on another module
+  exports com.example.badminton.api;    // only this package is visible to other modules
+  opens com.example.badminton.model;    // allows deep reflection, ex. by JSON libraries
 }
 ```
 
@@ -1438,14 +1460,14 @@ module com.example.app {
 ::: details since Java 8
 
 ```java
-Optional<User> findUser(String id) {
-  return Optional.ofNullable(users.get(id));
+Optional<Player> findSeed(int seed) {
+  return Optional.ofNullable(seeds.get(seed));
 }
 
-String name = findUser("42")
-    .map(User::name)
+String name = findSeed(1)
+    .map(Player::name)
     .filter(n -> !n.isEmpty())
-    .orElse("guest");
+    .orElse("unseeded");
 ```
 
 :::
@@ -1455,11 +1477,11 @@ String name = findUser("42")
 ::: details since Java 9
 
 ```java
-findUser("42").ifPresentOrElse(
-    u -> System.out.println(u.name()),
-    () -> System.out.println("not found"));
+findSeed(1).ifPresentOrElse(
+    p -> System.out.println(p.name()),
+    () -> System.out.println("no first seed"));
 
-findUser("42").or(() -> findUserInCache("42"));
+findSeed(1).or(() -> findQualifier(1));
 ```
 
 :::
@@ -1469,7 +1491,7 @@ findUser("42").or(() -> findUserInCache("42"));
 ::: details since Java 10
 
 ```java
-User user = findUser("42").orElseThrow(); // NoSuchElementException if empty, clearer than get()
+Player topSeed = findSeed(1).orElseThrow(); // NoSuchElementException if empty, clearer than get()
 ```
 
 :::
@@ -1479,8 +1501,8 @@ User user = findUser("42").orElseThrow(); // NoSuchElementException if empty, cl
 ::: details since Java 11
 
 ```java
-if (findUser("42").isEmpty()) {
-  System.out.println("not found");
+if (findSeed(1).isEmpty()) {
+  System.out.println("no first seed");
 }
 ```
 
@@ -1495,14 +1517,14 @@ if (findUser("42").isEmpty()) {
 ::: details since Java 1.2
 
 ```java
-int[] array = {1, 2, 3};
-array[0] = 10;
-array.length;
+int[] games = {21, 19, 21};
+games[1] = 23;               // a 23-21 game after deuce
+games.length;
 
-List list = new ArrayList(); // raw type before generics in Java 5
-list.add(1);                 // objects only: 1 is autoboxed to Integer since Java 5
-list.get(0);
-list.size();
+List scores = new ArrayList(); // raw type before generics in Java 5
+scores.add(21);              // objects only: 21 is autoboxed to Integer since Java 5
+scores.get(0);
+scores.size();
 ```
 
 :::
@@ -1512,8 +1534,8 @@ list.size();
 ::: details since Java 9
 
 ```java
-List<String> fixed = List.of("a", "b");
-fixed.add("c"); // UnsupportedOperationException
+List<String> pair = List.of("saberLiou", "Jeffrey");
+pair.add("guest"); // UnsupportedOperationException: a doubles pair has 2 players
 ```
 
 :::
@@ -1523,9 +1545,9 @@ fixed.add("c"); // UnsupportedOperationException
 ::: details since Java 21
 
 ```java
-list.getFirst(); // instead of list.get(0)
-list.getLast();  // instead of list.get(list.size() - 1)
-list.reversed(); // a reversed view
+rallies.getFirst(); // the first rally, instead of rallies.get(0)
+rallies.getLast();  // the last rally, instead of rallies.get(rallies.size() - 1)
+rallies.reversed(); // a reversed view, ex. for a replay from the end
 ```
 
 :::
@@ -1537,10 +1559,10 @@ list.reversed(); // a reversed view
 ::: details since Java 1.2
 
 ```java
-Set<String> tags = new HashSet<>(Arrays.asList("go", "java", "go"));
-tags.size();           // 2
-tags.contains("java"); // true, O(1) by hashCode() and equals()
-new TreeSet<>(tags);   // [go, java]: sorted
+Set<String> countries = new HashSet<>(Arrays.asList("TPE", "JPN", "TPE"));
+countries.size();           // 2
+countries.contains("JPN");  // true, O(1) by hashCode() and equals()
+new TreeSet<>(countries);   // [JPN, TPE]: sorted
 ```
 
 :::
@@ -1550,8 +1572,8 @@ new TreeSet<>(tags);   // [go, java]: sorted
 ::: details since Java 9
 
 ```java
-Set.of("a", "b"); // unmodifiable
-Set.of("a", "a"); // IllegalArgumentException: duplicate element
+Set.of("MS", "WS");  // unmodifiable
+Set.of("MS", "MS");  // IllegalArgumentException: duplicate element
 ```
 
 :::
@@ -1563,11 +1585,11 @@ Set.of("a", "a"); // IllegalArgumentException: duplicate element
 ::: details since Java 1.2
 
 ```java
-Map<String, Integer> ages = new HashMap<>();
-ages.put("saber", 30);
-ages.get("saber");      // 30
-ages.get("nobody");     // null
-ages.containsKey("saber");
+Map<String, Integer> rankings = new HashMap<>();
+rankings.put("saberLiou", 1);
+rankings.get("saberLiou"); // 1
+rankings.get("Jeffrey");   // null
+rankings.containsKey("saberLiou");
 ```
 
 :::
@@ -1577,16 +1599,16 @@ ages.containsKey("saber");
 ::: details since Java 8
 
 ```java
-Map<String, Integer> counts = new HashMap<>();
-for (String word : words) {
-  counts.merge(word, 1, Integer::sum);
+Map<String, Integer> points = new HashMap<>();
+for (String winner : rallyWinners) {
+  points.merge(winner, 1, Integer::sum);
 }
-counts.getOrDefault("java", 0);
+points.getOrDefault("Jeffrey", 0);
 
-Map<String, List<String>> groups = new HashMap<>();
-groups.computeIfAbsent("a", k -> new ArrayList<>()).add("apple");
+Map<String, List<String>> byCountry = new HashMap<>();
+byCountry.computeIfAbsent("TPE", k -> new ArrayList<>()).add("saberLiou");
 
-counts.forEach((k, v) -> System.out.println(k + "=" + v));
+points.forEach((player, p) -> System.out.println(player + ": " + p));
 ```
 
 :::
@@ -1596,8 +1618,8 @@ counts.forEach((k, v) -> System.out.println(k + "=" + v));
 ::: details since Java 9
 
 ```java
-Map<String, Integer> codes = Map.of("OK", 200, "NOT_FOUND", 404); // unmodifiable, up to 10 pairs
-Map.ofEntries(Map.entry("OK", 200), Map.entry("NOT_FOUND", 404));
+Map<String, Integer> rules = Map.of("TO_WIN", 21, "MAX", 30); // unmodifiable, up to 10 pairs
+Map.ofEntries(Map.entry("TO_WIN", 21), Map.entry("MAX", 30));
 ```
 
 :::
@@ -1609,16 +1631,16 @@ Map.ofEntries(Map.entry("OK", 200), Map.entry("NOT_FOUND", 404));
 ::: details since Java 5
 
 ```java
-Queue<String> queue = new LinkedList<>();
-queue.offer("a");
-queue.offer("b");
-queue.poll();   // "a"
-queue.poll();   // "b"
-queue.poll();   // null: empty
+Queue<String> waitingList = new LinkedList<>(); // players waiting for a court
+waitingList.offer("saberLiou");
+waitingList.offer("Jeffrey");
+waitingList.poll();   // "saberLiou"
+waitingList.poll();   // "Jeffrey"
+waitingList.poll();   // null: no one waiting
 
-Queue<Integer> pq = new PriorityQueue<>(Arrays.asList(5, 1, 3));
-pq.poll();      // 1
-Queue<Integer> maxFirst = new PriorityQueue<>(10, Collections.reverseOrder());
+Queue<Integer> seeds = new PriorityQueue<>(Arrays.asList(5, 1, 3));
+seeds.poll();         // 1: the top seed first
+Queue<Integer> highestFirst = new PriorityQueue<>(10, Collections.reverseOrder());
 ```
 
 :::
@@ -1630,11 +1652,11 @@ Queue<Integer> maxFirst = new PriorityQueue<>(10, Collections.reverseOrder());
 ::: details since Java 1.0
 
 ```java
-Stack stack = new Stack();
-stack.push("a");
-stack.push("b");
-stack.peek(); // "b"
-stack.pop();  // "b"
+Stack tube = new Stack(); // a tube of shuttles: the last one in is the first one out
+tube.push("shuttle 1");
+tube.push("shuttle 2");
+tube.peek(); // "shuttle 2"
+tube.pop();  // "shuttle 2"
 ```
 
 :::
@@ -1646,17 +1668,17 @@ stack.pop();  // "b"
 ::: details since Java 6
 
 ```java
-Deque<String> deque = new ArrayDeque<>();
-deque.offerFirst("b");
-deque.offerFirst("a");
-deque.offerLast("c"); // [a, b, c]
-deque.pollFirst();    // "a"
-deque.pollLast();     // "c"
+Deque<String> tube = new ArrayDeque<>();
+tube.offerFirst("shuttle 2");
+tube.offerFirst("shuttle 1");
+tube.offerLast("shuttle 3"); // [shuttle 1, shuttle 2, shuttle 3]
+tube.pollFirst();            // "shuttle 1": from the cap end
+tube.pollLast();             // "shuttle 3": from the bottom end
 
-Deque<Integer> stack = new ArrayDeque<>(); // as a stack
-stack.push(1);
-stack.push(2);
-stack.pop(); // 2
+Deque<Integer> history = new ArrayDeque<>(); // as a stack: undo an umpire's wrong call
+history.push(20);
+history.push(21);
+history.pop(); // 21
 ```
 
 :::
@@ -1668,9 +1690,9 @@ stack.pop(); // 2
 ::: details since Java 1.2
 
 ```java
-Iterator it = nums.iterator();
+Iterator it = players.iterator();
 while (it.hasNext()) {
-  if (((Integer) it.next()) % 2 == 0) it.remove(); // ok
+  if (((Player) it.next()).isInjured()) it.remove(); // ok
 }
 ```
 
@@ -1681,8 +1703,8 @@ while (it.hasNext()) {
 ::: details since Java 5
 
 ```java
-for (Integer n : nums) {
-  if (n % 2 == 0) nums.remove(n); // ConcurrentModificationException
+for (Player p : players) {
+  if (p.isInjured()) players.remove(p); // ConcurrentModificationException
 }
 ```
 
@@ -1693,7 +1715,7 @@ for (Integer n : nums) {
 ::: details since Java 8
 
 ```java
-nums.removeIf(n -> n % 2 == 0);
+players.removeIf(Player::isInjured);
 ```
 
 :::
@@ -1706,20 +1728,20 @@ nums.removeIf(n -> n % 2 == 0);
 ::: details since Java 5
 
 ```java
-List raw = new ArrayList();            // before Java 5: raw type
-raw.add("a");
-String s = (String) raw.get(0);        // cast required, ClassCastException at runtime if wrong
+List raw = new ArrayList();               // before Java 5: raw type
+raw.add("saberLiou");
+String s = (String) raw.get(0);           // cast required, ClassCastException at runtime if wrong
 
-List<String> names = new ArrayList<String>();
-names.add(1);                          // error at compile time
+List<String> players = new ArrayList<String>();
+players.add(21);                          // error at compile time
 
-double sum(List<? extends Number> nums) { // accepts List<Integer>, List<Double>, ...
+double average(List<? extends Number> scores) { // accepts List<Integer>, List<Double>, ...
   double total = 0;
-  for (Number n : nums) total += n.doubleValue();
-  return total;
+  for (Number n : scores) total += n.doubleValue();
+  return total / scores.size();
 }
 
-<T extends Comparable<T>> T max(List<T> list) { // generic method with a bound
+<T extends Comparable<T>> T best(List<T> list) { // generic method with a bound
   return Collections.max(list);
 }
 ```
@@ -1731,8 +1753,8 @@ double sum(List<? extends Number> nums) { // accepts List<Integer>, List<Double>
 ::: details since Java 7
 
 ```java
-List<String> names = new ArrayList<>();
-Map<String, List<Integer>> map = new HashMap<>();
+List<String> players = new ArrayList<>();
+Map<String, List<Integer>> gameScores = new HashMap<>();
 ```
 
 :::
@@ -1745,7 +1767,7 @@ Map<String, List<Integer>> map = new HashMap<>();
 
 ```java
 BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-String line = reader.readLine();
+String score = reader.readLine(); // ex. "21-19"
 ```
 
 :::
@@ -1755,7 +1777,7 @@ String line = reader.readLine();
 ::: details since Java 8
 
 ```java
-try (var reader = new BufferedReader(new FileReader("in.txt"))) {
+try (var reader = new BufferedReader(new FileReader("rallies.txt"))) {
   reader.lines().filter(l -> !l.isEmpty()).forEach(System.out::println);
 }
 ```
@@ -1767,8 +1789,8 @@ try (var reader = new BufferedReader(new FileReader("in.txt"))) {
 ::: details since Java 9
 
 ```java
-try (var in = new FileInputStream("in.bin"); var out = new FileOutputStream("out.bin")) {
-  in.transferTo(out); // copies all bytes
+try (var in = new FileInputStream("final.mp4"); var out = new FileOutputStream("final-backup.mp4")) {
+  in.transferTo(out); // copies all bytes of the match video
 }
 ```
 
@@ -1780,8 +1802,8 @@ try (var in = new FileInputStream("in.bin"); var out = new FileOutputStream("out
 ::: details since Java 1.0
 
 ```java
-Runtime.getRuntime().exec("ls my folder");                   // deprecated: runs `ls` with "my" and "folder"
-new ProcessBuilder("ls", "my folder").inheritIO().start();   // since Java 5
+Runtime.getRuntime().exec("ls match videos");                 // deprecated: runs `ls` with "match" and "videos"
+new ProcessBuilder("ls", "match videos").inheritIO().start();  // since Java 5
 ```
 
 :::
@@ -1793,7 +1815,7 @@ new ProcessBuilder("ls", "my folder").inheritIO().start();   // since Java 5
 ::: details since Java 1.0
 
 ```java
-File file = new File("docs/notes.txt");
+File file = new File("results/final.txt");
 file.exists();
 file.delete(); // returns false on failure, without a reason
 ```
@@ -1805,10 +1827,10 @@ file.delete(); // returns false on failure, without a reason
 ::: details since Java 7
 
 ```java
-Path path = Paths.get("docs", "notes.txt");
+Path path = Paths.get("results", "final.txt");
 List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
-Files.createDirectories(Paths.get("a", "b"));
-Files.copy(path, Paths.get("backup.txt"), StandardCopyOption.REPLACE_EXISTING);
+Files.createDirectories(Paths.get("results", "2026"));
+Files.copy(path, Paths.get("results", "final-backup.txt"), StandardCopyOption.REPLACE_EXISTING);
 Files.delete(path); // throws NoSuchFileException, ... with a reason
 ```
 
@@ -1819,8 +1841,8 @@ Files.delete(path); // throws NoSuchFileException, ... with a reason
 ::: details since Java 8
 
 ```java
-try (Stream<String> stream = Files.lines(path)) { // must be closed
-  stream.forEach(System.out::println);
+try (Stream<String> games = Files.lines(path)) { // must be closed
+  games.forEach(System.out::println);
 }
 ```
 
@@ -1831,9 +1853,9 @@ try (Stream<String> stream = Files.lines(path)) { // must be closed
 ::: details since Java 11
 
 ```java
-Path path = Path.of("docs", "notes.txt");
-Files.writeString(path, "hello\nworld");
-String content = Files.readString(path);
+Path path = Path.of("results", "final.txt");
+Files.writeString(path, "21-19\n19-21\n21-17");
+String result = Files.readString(path);
 ```
 
 :::
@@ -1847,17 +1869,17 @@ String content = Files.readString(path);
 ::: details since Java 1.0
 
 ```java
-Thread t = new Thread(new Runnable() {
+Thread court1 = new Thread(new Runnable() {
   public void run() {
-    System.out.println("in thread");
+    System.out.println("Court 1: love all, play");
   }
 });
-t.start();
-t.join();
+court1.start();
+court1.join();
 
-class Counter {
-  private int count;
-  synchronized void increment() { count++; } // one thread at a time
+class Scoreboard {
+  private int points;
+  synchronized void winRally() { points++; } // one thread at a time
 }
 ```
 
@@ -1869,10 +1891,10 @@ class Counter {
 ::: details since Java 1.0 to 26
 
 ```java
-worker.stop();      // removed
+match.stop();      // removed: may stop in the middle of updating the score
 
-worker.interrupt(); // instead: the worker checks and exits by itself
-// in the worker
+match.interrupt(); // instead: the match thread checks and exits by itself
+// in the match thread
 while (!Thread.currentThread().isInterrupted()) {}
 ```
 
@@ -1884,8 +1906,8 @@ while (!Thread.currentThread().isInterrupted()) {}
 ::: details since Java 1.0 to 23
 
 ```java
-worker.suspend(); // removed: deadlocks if worker holds a lock that the resuming thread needs
-worker.resume();  // removed
+match.suspend(); // removed: deadlocks if the match holds a lock that the resuming thread needs, ex. for a medical break
+match.resume();  // removed
 ```
 
 :::
@@ -1895,14 +1917,14 @@ worker.resume();  // removed
 ::: details since Java 5
 
 ```java
-ExecutorService pool = Executors.newFixedThreadPool(4);
-Future<Integer> future = pool.submit(new Callable<Integer>() {
-  public Integer call() {
-    return 1 + 1;
+ExecutorService courts = Executors.newFixedThreadPool(4); // 4 courts
+Future<String> result = courts.submit(new Callable<String>() {
+  public String call() {
+    return "21-19, 21-17";
   }
 });
-future.get(); // 2, blocks until done
-pool.shutdown();
+result.get(); // "21-19, 21-17", blocks until the match is done
+courts.shutdown();
 ```
 
 :::
@@ -1912,8 +1934,8 @@ pool.shutdown();
 ::: details since Java 8
 
 ```java
-CompletableFuture.supplyAsync(() -> fetchUser())
-    .thenApply(User::name)
+CompletableFuture.supplyAsync(() -> playMatch())
+    .thenApply(Match::winner)
     .thenAccept(System.out::println);
 ```
 
@@ -1924,9 +1946,9 @@ CompletableFuture.supplyAsync(() -> fetchUser())
 ::: details since Java 19
 
 ```java
-try (ExecutorService pool = Executors.newFixedThreadPool(4)) {
-  pool.submit(() -> System.out.println("task"));
-} // close() waits for submitted tasks
+try (ExecutorService courts = Executors.newFixedThreadPool(4)) {
+  courts.submit(() -> System.out.println("match on court"));
+} // close() waits for submitted matches
 ```
 
 :::
@@ -1950,12 +1972,12 @@ Thread.currentThread().threadId(); // since Java 19
 ::: details since Java 21
 
 ```java
-Thread.startVirtualThread(() -> System.out.println("virtual"));
+Thread.startVirtualThread(() -> System.out.println("challenge: video review"));
 
 try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-  IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> {
-    Thread.sleep(Duration.ofSeconds(1)); // blocking is cheap: the carrier thread is released
-    return i;
+  IntStream.range(0, 10_000).forEach(court -> executor.submit(() -> {
+    Thread.sleep(Duration.ofSeconds(1)); // waits for a live score: blocking is cheap, the carrier thread is released
+    return court;
   }));
 } // about 1 second in total, not 10,000
 ```
@@ -1967,9 +1989,9 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 ::: details since Java 25
 
 ```java
-static final ScopedValue<String> USER = ScopedValue.newInstance();
+static final ScopedValue<String> COURT = ScopedValue.newInstance();
 
-ScopedValue.where(USER, "saber").run(() -> System.out.println(USER.get())); // "saber"
+ScopedValue.where(COURT, "Court 1").run(() -> System.out.println(COURT.get())); // "Court 1"
 ```
 
 :::
@@ -1982,18 +2004,18 @@ ScopedValue.where(USER, "saber").run(() -> System.out.println(USER.get())); // "
 ::: details since Java 5
 
 ```java
-class Holder {
-  int value;
-  boolean ready;
+class Scoreboard {
+  int points;
+  boolean updated;
 
-  void writer() {        // thread A
-    value = 42;
-    ready = true;
+  void umpire() {        // thread A
+    points = 21;
+    updated = true;
   }
 
-  void reader() {        // thread B
-    if (ready) {
-      System.out.println(value); // may print 0, or never see ready = true, without synchronization
+  void display() {       // thread B
+    if (updated) {
+      System.out.println(points); // may print 0, or never see updated = true, without synchronization
     }
   }
 }
@@ -2008,20 +2030,20 @@ class Holder {
 ::: details since Java 1.0
 
 ```java
-class Worker implements Runnable {
-  private volatile boolean running = true; // without volatile, the loop may never stop
+class Rally implements Runnable {
+  private volatile boolean inPlay = true; // without volatile, the rally may never end
 
   public void run() {
-    while (running) {}
+    while (inPlay) {}
   }
 
-  void stop() {
-    running = false; // visible to the worker thread
+  void callFault() {
+    inPlay = false; // visible to the rally thread
   }
 }
 
-volatile int count;
-count++; // not atomic: read + add + write, use AtomicInteger since Java 5
+volatile int points;
+points++; // not atomic: read + add + write, use AtomicInteger since Java 5
 ```
 
 :::
@@ -2033,10 +2055,11 @@ count++; // not atomic: read + add + write, use AtomicInteger since Java 5
 ::: details since Java 1.1
 
 ```java
-byte[] hash = MessageDigest.getInstance("SHA-256").digest("hello".getBytes("UTF-8"));
+byte[] hash = MessageDigest.getInstance("SHA-256") // detects a tampered match result
+    .digest("saberLiou 21-19 21-17".getBytes("UTF-8"));
 
-byte[] token = new byte[16];
-new SecureRandom().nextBytes(token); // not java.util.Random for secrets
+byte[] ticket = new byte[16];
+new SecureRandom().nextBytes(ticket); // a ticket code: not java.util.Random for secrets
 ```
 
 :::
@@ -2046,8 +2069,8 @@ new SecureRandom().nextBytes(token); // not java.util.Random for secrets
 ::: details since Java 8
 
 ```java
-Base64.getUrlEncoder().withoutPadding().encodeToString(token);
-Base64.getDecoder().decode("aGVsbG8="); // "hello" in bytes
+Base64.getUrlEncoder().withoutPadding().encodeToString(ticket);
+Base64.getDecoder().decode("c21hc2g="); // "smash" in bytes
 ```
 
 :::
@@ -2057,7 +2080,7 @@ Base64.getDecoder().decode("aGVsbG8="); // "hello" in bytes
 ::: details since Java 17
 
 ```java
-HexFormat.of().formatHex(hash); // "2cf24dba..."
+HexFormat.of().formatHex(hash); // 64 hex characters
 ```
 
 :::
@@ -2081,8 +2104,8 @@ System.setSecurityManager(new SecurityManager()); // Java 24+: UnsupportedOperat
 
 ```java
 Calendar calendar = Calendar.getInstance();
-calendar.set(2026, 11, 1); // December: months are 0-based
-Date date = calendar.getTime();
+calendar.set(2026, 11, 14); // the final on December 14: months are 0-based
+Date finalDay = calendar.getTime();
 ```
 
 :::
@@ -2093,8 +2116,8 @@ Date date = calendar.getTime();
 ::: details since Java 1.0
 
 ```java
-Date date = new Date(126, 11, 1); // deprecated: 2026-12-01, years from 1900 and 0-based months
-date.getYear();                   // deprecated: 126
+Date finalDay = new Date(126, 11, 14); // deprecated: 2026-12-14, years from 1900 and 0-based months
+finalDay.getYear();                    // deprecated: 126
 ```
 
 :::
@@ -2104,17 +2127,17 @@ date.getYear();                   // deprecated: 126
 ::: details since Java 8
 
 ```java
-LocalDate date = LocalDate.of(2026, 12, 1); // months are 1-based
-date.plusDays(30);                          // returns a new object: 2026-12-31
-date.getDayOfWeek();                        // TUESDAY
+LocalDate finalDay = LocalDate.of(2026, 12, 14); // months are 1-based
+finalDay.plusDays(7);                            // returns a new object: 2026-12-21
+finalDay.getDayOfWeek();                         // MONDAY
 
-ZonedDateTime now = ZonedDateTime.now(ZoneId.of("Asia/Taipei"));
-Instant instant = Instant.now();            // UTC timestamp
+ZonedDateTime start = ZonedDateTime.now(ZoneId.of("Asia/Taipei"));
+Instant instant = Instant.now();                 // UTC timestamp
 
-Duration.between(start, end).toMillis();               // time-based amount
-Period.between(birthday, LocalDate.now()).getYears();  // date-based amount
+Duration.between(matchStart, matchEnd).toMinutes();      // match duration
+Period.between(birthday, LocalDate.now()).getYears();    // age, ex. for under-19 events
 
-LocalDate.parse("2026/12/01", DateTimeFormatter.ofPattern("yyyy/MM/dd"));
+LocalDate.parse("2026/12/14", DateTimeFormatter.ofPattern("yyyy/MM/dd"));
 ```
 
 :::
@@ -2139,9 +2162,9 @@ Locale.TAIWAN;           // constant since Java 1.1
 ::: details since Java 1.0
 
 ```java
-try (Socket socket = new Socket("example.com", 80)) { // try-with-resources since Java 7
-  socket.getOutputStream().write("GET / HTTP/1.0\r\n\r\n".getBytes());
-  socket.getInputStream().transferTo(System.out);    // since Java 9
+try (Socket socket = new Socket("scores.example.com", 80)) { // try-with-resources since Java 7
+  socket.getOutputStream().write("GET /live HTTP/1.0\r\n\r\n".getBytes());
+  socket.getInputStream().transferTo(System.out);            // since Java 9
 }
 ```
 
@@ -2153,14 +2176,14 @@ try (Socket socket = new Socket("example.com", 80)) { // try-with-resources sinc
 
 ```java
 HttpClient client = HttpClient.newHttpClient();
-HttpRequest request = HttpRequest.newBuilder(URI.create("https://example.com"))
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://scores.example.com/matches/1"))
     .header("Accept", "application/json")
     .GET()
     .build();
 
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 response.statusCode();
-response.body();
+response.body(); // ex. {"score": "21-19"}
 
 client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
     .thenApply(HttpResponse::body)
@@ -2174,7 +2197,7 @@ client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
 ::: details since Java 18
 
 ```sh
-jwebserver -p 8000 # serves the current directory
+jwebserver -p 8000 # serves the current directory, ex. a static scoreboard page
 ```
 
 :::
@@ -2185,8 +2208,8 @@ jwebserver -p 8000 # serves the current directory
 ::: details since Java 1.0
 
 ```java
-new URL("https://example.com/a b");                 // deprecated: accepted without encoding
-URI.create("https://example.com/a%20b").toURL();    // URI since Java 1.4: validates the syntax
+new URL("https://scores.example.com/players/Jeffrey Liu");                // deprecated: accepted without encoding
+URI.create("https://scores.example.com/players/Jeffrey%20Liu").toURL();   // URI since Java 1.4: validates the syntax
 ```
 
 :::
@@ -2199,14 +2222,14 @@ URI.create("https://example.com/a%20b").toURL();    // URI since Java 1.4: valid
 ::: details since Java 1.4
 
 ```java
-Pattern pattern = Pattern.compile("(\\d{4})-(\\d{2})");
-Matcher matcher = pattern.matcher("2026-12");
+Pattern pattern = Pattern.compile("(\\d{1,2})-(\\d{1,2})");
+Matcher matcher = pattern.matcher("21-19");
 if (matcher.matches()) {
-  matcher.group(1);  // "2026"
+  matcher.group(1);  // "21"
 }
 
-"a1b22c333".replaceAll("\\d+", "#");  // "a#b#c#"
-"a, b,c".split("\\s*,\\s*");          // [a, b, c]
+"21-19, 19-21, 21-17".replaceAll("\\d+", "#");  // "#-#, #-#, #-#"
+"21-19, 19-21,21-17".split("\\s*,\\s*");        // [21-19, 19-21, 21-17]
 ```
 
 :::
@@ -2216,9 +2239,9 @@ if (matcher.matches()) {
 ::: details since Java 7
 
 ```java
-Matcher matcher = Pattern.compile("(?<year>\\d{4})-(?<month>\\d{2})").matcher("2026-12");
+Matcher matcher = Pattern.compile("(?<winner>\\d{1,2})-(?<loser>\\d{1,2})").matcher("21-19");
 if (matcher.matches()) {
-  matcher.group("year"); // "2026"
+  matcher.group("winner"); // "21"
 }
 ```
 
@@ -2229,9 +2252,9 @@ if (matcher.matches()) {
 ::: details since Java 9
 
 ```java
-Pattern.compile("\\d+").matcher("a1b22").results()
+Pattern.compile("\\d+").matcher("21-19, 21-17").results()
     .map(MatchResult::group)
-    .collect(Collectors.toList()); // [1, 22]
+    .collect(Collectors.toList()); // [21, 19, 21, 17]
 ```
 
 :::
@@ -2247,16 +2270,16 @@ Pattern.compile("\\d+").matcher("a1b22").results()
 
 ```java
 @FunctionalInterface
-interface Validator<T> {
-  boolean validate(T value);
+interface LineCall {
+  boolean isIn(double x, double y); // meters from the center of the court
 }
 
-Validator<String> notEmpty = s -> !s.isEmpty();
+LineCall singles = (x, y) -> Math.abs(x) <= 5.18 / 2 && Math.abs(y) <= 13.40 / 2;
 
-Function<String, Integer> length = String::length;
-Supplier<Double> random = Math::random;
-Consumer<String> print = System.out::println;
-Predicate<Integer> isEven = n -> n % 2 == 0;
+Function<String, Integer> parse = Integer::parseInt;
+Supplier<Boolean> toss = () -> new Random().nextBoolean();
+Consumer<String> announce = System.out::println;
+Predicate<Integer> serveFromLeft = score -> score % 2 == 1;
 ```
 
 :::
@@ -2268,8 +2291,8 @@ Predicate<Integer> isEven = n -> n % 2 == 0;
 ::: details since Java 8
 
 ```java
-Function<Integer, Function<Integer, Integer>> adder = a -> b -> a + b; // returns a function
-adder.apply(1).apply(2); // 3
+Function<Integer, Function<Integer, Integer>> lead = a -> b -> a - b; // returns a function
+lead.apply(21).apply(19); // 2
 
 <T, R> List<R> mapAll(List<T> list, Function<T, R> f) { // takes a function
   List<R> result = new ArrayList<>();
@@ -2277,7 +2300,7 @@ adder.apply(1).apply(2); // 3
   return result;
 }
 
-mapAll(Arrays.asList("a", "bb"), String::length); // [1, 2]
+mapAll(Arrays.asList("saberLiou", "Jeffrey"), String::length); // [9, 7]
 ```
 
 :::
@@ -2289,15 +2312,20 @@ mapAll(Arrays.asList("a", "bb"), String::length); // [1, 2]
 ::: details since Java 8
 
 ```java
-Function<Integer, Integer> doubleIt = x -> x * 2;
-Function<Integer, Integer> plusOne = x -> x + 1;
+Function<Integer, Integer> winRally = score -> score + 1;
+Function<Integer, Integer> capAt30 = score -> Math.min(score, 30);
 
-doubleIt.andThen(plusOne).apply(3); // 7: doubleIt first
-doubleIt.compose(plusOne).apply(3); // 8: plusOne first
+winRally.andThen(capAt30).apply(30); // 30: winRally first, then capped
+winRally.compose(capAt30).apply(30); // 31: capAt30 first
 
-Predicate<String> isLong = s -> s.length() > 3;
-Predicate<String> startsWithA = s -> s.startsWith("a");
-isLong.and(startsWithA).test("apple"); // true
+Predicate<Score> reached21 = s -> s.server() >= 21;
+Predicate<Score> leadsBy2 = s -> s.server() - s.receiver() >= 2;
+Predicate<Score> reached30 = s -> s.server() == 30;
+Predicate<Score> wonGame = reached21.and(leadsBy2).or(reached30);
+
+wonGame.test(new Score(21, 19)); // true
+wonGame.test(new Score(21, 20)); // false: deuce, needs a 2-point lead
+wonGame.test(new Score(30, 29)); // true: the 30th point wins
 ```
 
 :::
@@ -2307,7 +2335,7 @@ isLong.and(startsWithA).test("apple"); // true
 ::: details since Java 11
 
 ```java
-names.stream().filter(Predicate.not(String::isBlank)).collect(Collectors.toList());
+players.stream().filter(Predicate.not(Player::isInjured)).collect(Collectors.toList());
 ```
 
 :::
@@ -2319,16 +2347,16 @@ names.stream().filter(Predicate.not(String::isBlank)).collect(Collectors.toList(
 ::: details since Java 8
 
 ```java
-List<String> names = users.stream()
-    .filter(u -> u.age() >= 18)
-    .map(User::name)
+List<String> topSeeds = players.stream()
+    .filter(p -> p.ranking() <= 8)
+    .map(Player::name)
     .sorted()
     .collect(Collectors.toList());
 
-Map<String, List<User>> byCity = users.stream()
-    .collect(Collectors.groupingBy(User::city));
+Map<String, List<Player>> byCountry = players.stream()
+    .collect(Collectors.groupingBy(Player::country));
 
-int total = IntStream.rangeClosed(1, 100).sum(); // 5050
+int totalPoints = IntStream.of(21, 19, 21).sum(); // 61
 ```
 
 :::
@@ -2338,9 +2366,9 @@ int total = IntStream.rangeClosed(1, 100).sum(); // 5050
 ::: details since Java 9
 
 ```java
-Stream.of(1, 2, 5, 1).takeWhile(n -> n < 3);  // 1, 2
-Stream.of(1, 2, 5, 1).dropWhile(n -> n < 3);  // 5, 1
-Stream.iterate(1, n -> n < 100, n -> n * 2);  // 1, 2, 4, ..., 64
+Stream.of(3, 5, 12, 2).takeWhile(shots -> shots < 10); // 3, 5: rallies before the first long one
+Stream.of(3, 5, 12, 2).dropWhile(shots -> shots < 10); // 12, 2
+Stream.iterate(1, game -> game <= 3, game -> game + 1); // games 1, 2, 3
 ```
 
 :::
@@ -2350,10 +2378,10 @@ Stream.iterate(1, n -> n < 100, n -> n * 2);  // 1, 2, 4, ..., 64
 ::: details since Java 12
 
 ```java
-double average = Stream.of(1, 2, 3).collect(Collectors.teeing(
-    Collectors.summingInt(n -> n),
+double averagePoints = Stream.of(21, 19, 21).collect(Collectors.teeing(
+    Collectors.summingInt(points -> points),
     Collectors.counting(),
-    (sum, count) -> (double) sum / count)); // 2.0
+    (sum, count) -> (double) sum / count)); // about 20.33 points per game
 ```
 
 :::
@@ -2363,7 +2391,7 @@ double average = Stream.of(1, 2, 3).collect(Collectors.teeing(
 ::: details since Java 16
 
 ```java
-List<String> names = users.stream().map(User::name).toList(); // unmodifiable, instead of collect(Collectors.toList())
+List<String> names = players.stream().map(Player::name).toList(); // unmodifiable, instead of collect(Collectors.toList())
 ```
 
 :::
@@ -2373,8 +2401,11 @@ List<String> names = users.stream().map(User::name).toList(); // unmodifiable, i
 ::: details since Java 24
 
 ```java
-Stream.of(1, 2, 3, 4, 5).gather(Gatherers.windowFixed(2)).toList();   // [[1, 2], [3, 4], [5]]
-Stream.of(1, 2, 3, 4).gather(Gatherers.windowSliding(2)).toList();    // [[1, 2], [2, 3], [3, 4]]
+List<String> winners = List.of("A", "A", "B", "B", "B"); // the winner of each rally
+
+winners.stream().gather(Gatherers.windowFixed(2)).toList(); // [[A, A], [B, B], [B]]
+winners.stream().gather(Gatherers.windowSliding(3))
+    .anyMatch(w -> w.stream().distinct().count() == 1);   // true: 3 points in a row
 ```
 
 :::
