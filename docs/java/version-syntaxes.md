@@ -1,14 +1,14 @@
 ---
-description: Java syntaxes and standard APIs by roadmap.sh/java units, each marked with the Java version it became final
+description: Java syntaxes and standard APIs by topic, each marked with the Java version it became final
 next: false
 ---
 
 # Version Syntaxes
 
-- Follows the units of [roadmap.sh/java](https://roadmap.sh/java); each point has an example titled with the Java version it became final (preview versions are not counted).
+- Each point has an example titled with the Java version it became final (preview versions are not counted).
   - Major versions before Java 5 are written as `1.x` (ex. Java 1.2), the version scheme at that time.
 - Deprecated syntaxes and APIs are titled with the version they were introduced (`since Java X to Y` once removed in Java Y), and list their lifecycle in the point: **deprecated** (still works, warns) → **marked for removal** (`@Deprecated(forRemoval = true)`, will be removed) → **removed** (no longer compiles).
-- Units about libraries and tools rather than the language are left out: Dependency Injection, Build Tools, Web Frameworks, Database Access, Logging Frameworks and Testing.
+- Libraries and tools rather than the language are left out: Dependency Injection, Build Tools, Web Frameworks, Database Access, Logging Frameworks and Testing.
 - Examples follow badminton rules:
   - **Rally point scoring**: every rally scores a point; a game is won at 21 points with a 2-point lead, or by the side reaching 30 first (at 29-29); a match is the best of 3 games.
   - **Service court**: the server serves from the right service court when their score is even, and from the left when it is odd.

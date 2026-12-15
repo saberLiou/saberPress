@@ -48,6 +48,15 @@ export default defineConfig({
         collapsed: true,
         base: '/java',
       },
+      {
+        text: 'Rust',
+        items: [
+          { text: 'Topics', link: '/' },
+          { text: 'Version Syntaxes', link: '/version-syntaxes' },
+        ],
+        collapsed: true,
+        base: '/rust',
+      },
     ],
     search: {
       provider: 'local',

@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: Java
       link: /java
+    - theme: alt
+      text: Rust
+      link: /rust
   #   - theme: alt
   #     text: API Examples
   #     link: /api-examples
