@@ -18,7 +18,7 @@ next: false
 ### Environment Setup
 
 - **rustup** installs and updates the toolchain (`rustc`, `cargo`, `rustfmt`, `clippy`); **Cargo** creates, builds, runs and tests packages.
-  - **Rust Playground** (play.rust-lang.org) runs snippets in a browser; there is no official REPL.
+  - **[Rust Playground](https://play.rust-lang.org)** runs snippets in a browser; there is no official REPL.
 
 ::: details since Rust 1.0
 
