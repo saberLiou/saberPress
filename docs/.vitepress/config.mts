@@ -57,6 +57,15 @@ export default defineConfig({
         collapsed: true,
         base: '/rust',
       },
+      {
+        text: 'C#',
+        items: [
+          { text: 'Topics', link: '/' },
+          { text: 'Version Syntaxes', link: '/version-syntaxes' },
+        ],
+        collapsed: true,
+        base: '/csharp',
+      },
     ],
     search: {
       provider: 'local',

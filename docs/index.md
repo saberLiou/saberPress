@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: Rust
       link: /rust
+    - theme: alt
+      text: C#
+      link: /csharp
   #   - theme: alt
   #     text: API Examples
   #     link: /api-examples
