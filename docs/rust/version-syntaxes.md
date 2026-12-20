@@ -45,6 +45,8 @@ version = "0.1.0"
 edition = "2024" # 2015 if omitted
 ```
 
+To move a crate to the next edition, run:
+
 ```sh
 cargo fix --edition # migrates code to the next edition
 ```
@@ -1391,6 +1393,8 @@ rand = "0.9"                                     # ^0.9: >=0.9.0, <0.10.0
 proptest = "1"                                   # for tests, examples and benchmarks only
 ```
 
+Then update or inspect them:
+
 ```sh
 cargo update # updates Cargo.lock within the requirements
 cargo tree   # shows the dependency graph
@@ -1423,6 +1427,8 @@ edition = "2024"
 license = "MIT"
 description = "Rally point scoring for badminton"
 ```
+
+Then publish it:
 
 ```sh
 cargo login                 # API token from crates.io
@@ -2100,6 +2106,8 @@ pub fn service_court(score: u8) -> &'static str {
     if score % 2 == 0 { "right" } else { "left" }
 }
 ````
+
+Then build the docs:
 
 ```sh
 cargo doc --open # builds HTML into target/doc

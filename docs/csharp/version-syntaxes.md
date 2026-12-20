@@ -71,6 +71,8 @@ using Humanizer;
 Console.WriteLine(21.ToWords()); // twenty-one
 ```
 
+Save it as `match.cs`, then run it:
+
 ```sh
 dotnet run match.cs              # no .csproj needed
 chmod +x match.cs && ./match.cs  # runs through the shebang on Unix
