@@ -224,15 +224,20 @@ Console.WriteLine(player);                  // Player { Name = saberLiou, Rankin
 
 :::
 
-- **`record struct`** for value-type records.
+- **`record struct`** for value-type records: `record` generates members on top of `class` (the default) or `struct`, and `readonly` makes the struct immutable.
+  - Positional properties of a `record struct` are settable, unlike `init` ones of a `record class`.
 
 ::: details since C# 10
 
 ```csharp
-public readonly record struct Score(int Server, int Receiver);
+public record struct Score(int Server, int Receiver);   // get; set;
+public readonly record struct Point(double X, double Y); // init
 
 var deuce = new Score(20, 20);
-var next = deuce with { Server = 21 };
+deuce.Server = 21;                  // OK
+var serve = new Point(1.98, 0);     // short service line, meters
+serve.X = 0;                        // error: init-only
+var moved = serve with { X = 0 };   // a modified copy instead
 ```
 
 :::
@@ -261,7 +266,7 @@ public ref struct RallyParser
 
 ### Enums
 
-- **`enum`** names integer constants; **`[Flags]`** combines them as bits.
+- **`enum`** names integer constants; **`[Flags]`** marks one whose power-of-two values can be combined with `|`.
 
 ::: details since C# 1.0
 
@@ -318,17 +323,38 @@ string call = shot switch
 
 ### Equality
 
-- **`==`** compares references for classes unless overloaded (ex. `string`), while **`Equals`** compares values for structs; override `Equals` and `GetHashCode` together, or use records.
+- **`==`** and **`Equals`** compare classes by reference by default (`string` by value); structs get a by-value `Equals` but no `==`.
+  - For value equality, override `Equals` and `GetHashCode` together, or use records.
 
 ::: details since C# 1.0
 
 ```csharp
 var a = new Player { Name = "saberLiou" };
 var b = new Player { Name = "saberLiou" };
-a == b;                                       // false: different objects
-object.ReferenceEquals(a, a);                 // true
+a == b;                                        // false: different objects
+a.Equals(b);                                   // false: also by reference
 "saberLiou" == string.Concat("saber", "Liou"); // true: string overloads ==
-new Score(21, 19).Equals(new Score(21, 19));  // true: struct fields compared
+
+new Score(21, 19).Equals(new Score(21, 19));   // true: struct fields compared
+new Score(21, 19) == new Score(21, 19);        // error: no == for structs
+```
+
+:::
+
+### Choosing a Type
+
+- **Pick by** value or reference semantics, identity or value equality, and whether the type needs a name.
+
+::: details since C# 10
+
+```csharp
+                     // semantics  ==           mutable       inheritance   use
+(int, int) tuple;    // value      by elements  yes           no            unnamed, local
+record Player;       // reference  by values    init, `with`  records only  data
+record struct Score; // value      by values    yes           no            + readonly: immutable
+struct Point;        // value      no ==        yes           no            small, copied
+enum ServiceCourt;   // value      by number    no            no            fixed options
+class Match;         // reference  by identity  yes           yes           state and behavior
 ```
 
 :::
