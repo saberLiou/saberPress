@@ -7,7 +7,8 @@ export default defineConfig({
   description: 'A cheat sheet built in bullet points.',
   lang: 'zh-TW',
   base: '/saberPress/',
-  cleanUrls: true,
+  // bitbucket.io does not serve `/topic` from `topic.html`, so keep `.html` in links there
+  cleanUrls: !process.env.BITBUCKET_BUILD_NUMBER,
   lastUpdated: true,
   srcExclude: ['api-examples.md', 'markdown-examples.md'],
   vite: {

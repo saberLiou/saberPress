@@ -8,19 +8,19 @@ hero:
   actions:
     - theme: alt
       text: General
-      link: /general
+      link: /general/
     - theme: alt
       text: Golang
-      link: /golang
+      link: /golang/
     - theme: alt
       text: Java
-      link: /java
+      link: /java/
     - theme: alt
       text: Rust
-      link: /rust
+      link: /rust/
     - theme: alt
       text: C#
-      link: /csharp
+      link: /csharp/
   #   - theme: alt
   #     text: API Examples
   #     link: /api-examples

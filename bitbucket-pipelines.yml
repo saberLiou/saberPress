@@ -1,0 +1,54 @@
+# Build and deploy to bitbucket.io (mirrors .github/workflows/deploy.yml)
+#
+# Bitbucket has no Pages artifact: it serves the main branch of the <workspace>.bitbucket.io
+# repository, so the deploy step pushes the built site into its saberPress/ folder.
+# Requires the secured repository variable SITE_ACCESS_TOKEN: an access token of that
+# repository with the repository write scope.
+
+# Keep the version in sync with .nvmrc
+image: node:24.22.3
+
+definitions:
+  caches:
+    npm-cache:
+      key:
+        files:
+          - package-lock.json
+      path: .npm
+
+pipelines:
+  branches:
+    # Run only on the default branch (push, or "Run pipeline" in the Bitbucket UI)
+    main:
+      - step:
+          name: Build
+          clone:
+            # Full history for VitePress `lastUpdated` (Bitbucket clones shallowly by default)
+            depth: full
+          caches:
+            - npm-cache
+          script:
+            - npm ci --cache .npm --prefer-offline
+            - npm run format:check
+            - npm run docs:build
+          artifacts:
+            - docs/.vitepress/dist/**
+      - step:
+          name: Deploy to bitbucket.io
+          deployment: production
+          # Only one deployment at a time; new ones queue instead of interrupting
+          concurrency-group: pages
+          clone:
+            enabled: false
+          script:
+            - ': "${SITE_ACCESS_TOKEN:?Set it in Repository settings > Repository variables}"'
+            - git clone --depth 1 "https://x-token-auth:${SITE_ACCESS_TOKEN}@bitbucket.org/saberliou/saberliou.bitbucket.io.git" site
+            # Replace only this project's folder; the repository can host other sites
+            - rm -rf site/saberPress
+            - cp -R docs/.vitepress/dist site/saberPress
+            - cd site
+            - git config user.name "Bitbucket Pipelines"
+            - git config user.email "pipelines@bots.bitbucket.org"
+            - git add --all --force saberPress
+            - git diff --cached --quiet || git commit --quiet -m "Deploy saberPress ${BITBUCKET_COMMIT}"
+            - git push origin HEAD:main

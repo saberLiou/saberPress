@@ -96,7 +96,7 @@ A section is normally created together with its first topic: do these steps, the
    ```yaml
    - theme: alt
      text: General
-     link: /general
+     link: /general/
    ```
 
 ## Files you do NOT touch
