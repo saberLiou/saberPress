@@ -13,7 +13,19 @@ export default defineConfig({
   srcExclude: ['api-examples.md', 'markdown-examples.md'],
   vite: {
     // https://github.com/okineadev/vitepress-plugin-llms
-    plugins: [llmstxt({ ignoreFiles: ['*/index.md'] })],
+    plugins: [
+      llmstxt({
+        ignoreFiles: ['*/index.md'],
+        // Leave out the "Topics" links to the ignored files, which are warned about otherwise
+        sidebar: (sidebar) =>
+          Array.isArray(sidebar)
+            ? sidebar.map((section) => ({
+                ...section,
+                items: section.items?.filter((item) => item.link !== '/'),
+              }))
+            : sidebar,
+      }),
+    ],
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -79,6 +91,10 @@ export default defineConfig({
         'Released under the <a href="https://github.com/saberLiou/saberPress/blob/main/LICENSE">MIT License</a>.',
       copyright: 'Copyright © 2024-present saberLiou',
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/saberLiou/saberPress' }],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/saberLiou/saberPress' },
+      { icon: 'gitlab', link: 'https://gitlab.com/saberliou/saberPress' },
+      { icon: 'bitbucket', link: 'https://bitbucket.org/saberLiou/saberpress' },
+    ],
   },
 })

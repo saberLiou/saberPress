@@ -20,6 +20,7 @@
 <p align="center">
   <a href="https://github.com/saberLiou/saberPress/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/saberLiou/saberPress/deploy.yml?branch=main&label=CI&logo=github" alt="GitHub Actions CI" /></a>
   <a href="https://gitlab.com/saberliou/saberPress/-/pipelines"><img src="https://img.shields.io/gitlab/pipeline-status/saberliou%2FsaberPress?branch=main&label=CI&logo=gitlab" alt="GitLab CI/CD" /></a>
+  <a href="https://bitbucket.org/saberLiou/saberpress/pipelines"><img src="https://img.shields.io/bitbucket/pipelines/saberLiou/saberpress/main?label=CI&logo=bitbucket" alt="Bitbucket Pipelines" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-main.svg" alt="License: MIT" /></a>
 </p>
 
@@ -62,7 +63,7 @@ npm run ai:link       # Link the agent skills in .ai/skills/ for Claude Code, Co
 | `llms-full.txt`        | All topics concatenated into one Markdown file                 | https://saberliou.github.io/saberPress/llms-full.txt                             |
 | `<section>/<topic>.md` | Markdown version of each topic page, next to its `.html`       | e.g. https://saberliou.github.io/saberPress/general/software-development-tips.md |
 
-Section `index.md` pages are left out by `ignoreFiles: ['*/index.md']`, as they only list links already in `llms.txt`; pages excluded by `srcExclude` are left out as well. Add `description` in a topic's frontmatter to describe its link in `llms.txt`.
+Section `index.md` pages are left out by `ignoreFiles: ['*/index.md']`, as they only list links already in `llms.txt`, and the `sidebar` option drops their sidebar links to avoid warnings; pages excluded by `srcExclude` are left out as well. Add `description` in a topic's frontmatter to describe its link in `llms.txt`.
 
 ## Structure
 
