@@ -1,7 +1,32 @@
-# saberPress
+<h1 align="center">saberPress</h1>
 
-A cheat sheet built in bullet points.
-Live site: [GitHub Pages](https://saberliou.github.io/saberPress/) · [GitLab Pages](https://saberliou.gitlab.io/saberPress/)
+<p align="center">
+  A cheat sheet built in bullet points.
+</p>
+
+<p align="center">
+  Live site:
+  <a href="https://saberliou.github.io/saberPress/">GitHub Pages</a> ·
+  <a href="https://saberliou.gitlab.io/saberPress/">GitLab Pages</a>
+</p>
+
+<p align="center">
+  <a href="#development">Development</a> ·
+  <a href="#structure">Structure</a> ·
+  <a href="#deployment">Deployment</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/saberLiou/saberPress/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/saberLiou/saberPress/deploy.yml?branch=main&label=CI&logo=github" alt="GitHub Actions CI" /></a>
+  <a href="https://gitlab.com/saberliou/saberPress/-/pipelines"><img src="https://img.shields.io/gitlab/pipeline-status/saberliou%2FsaberPress?branch=main&label=CI&logo=gitlab" alt="GitLab CI/CD" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-main.svg" alt="License: MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-24.22.3-5FA04E?logo=nodedotjs" alt="Node.js 24.22.3" /></a>
+  <a href="https://vitepress.dev"><img src="https://img.shields.io/badge/VitePress-1.6.4-5C73E7?logo=vitepress" alt="VitePress 1.6.4" /></a>
+  <a href="https://prettier.io"><img src="https://img.shields.io/badge/Prettier-3.10.1-F7B93E?logo=prettier" alt="Prettier 3.10.1" /></a>
+</p>
 
 ## Development
 
@@ -25,8 +50,6 @@ npm run docs:preview  # Serve the built site locally to check the production bui
 npm run format        # Format with Prettier (`npm run format:check` to check only)
 npm run ai:link       # Link the agent skills in .ai/skills/ for Claude Code, Codex and others
 ```
-
-Tech stack: [VitePress](https://vitepress.dev/) with the default theme (local search enabled), formatted with Prettier.
 
 ### LLM-friendly docs
 
