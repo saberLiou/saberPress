@@ -22,6 +22,7 @@
   <a href="https://github.com/saberLiou/saberPress/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/saberLiou/saberPress/deploy.yml?branch=main&label=Actions&logo=github" alt="GitHub Actions" /></a>
   <a href="https://gitlab.com/saberliou/saberPress/-/pipelines"><img src="https://img.shields.io/gitlab/pipeline-status/saberliou%2FsaberPress?branch=main&label=CI/CD&logo=gitlab" alt="GitLab CI/CD" /></a>
   <a href="https://bitbucket.org/saberLiou/saberpress/pipelines"><img src="https://img.shields.io/bitbucket/pipelines/saberLiou/saberpress/main?label=Pipelines&logo=bitbucket" alt="Bitbucket Pipelines" /></a>
+  <a href="https://github.com/saberLiou/saberPress/commits/main"><img src="https://img.shields.io/github/check-runs/saberLiou/saberPress/main?nameFilter=Workers%20Builds%3A%20saberpress&label=Workers%20Builds&logo=cloudflare" alt="Cloudflare Workers Builds" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-main.svg" alt="License: MIT" /></a>
 </p>
 
