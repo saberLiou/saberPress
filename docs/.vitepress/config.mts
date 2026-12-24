@@ -6,7 +6,8 @@ export default defineConfig({
   title: 'saberPress',
   description: 'A cheat sheet built in bullet points.',
   lang: 'zh-TW',
-  base: '/saberPress/',
+  // Cloudflare Workers serves the site from the domain root, the other hosts from a sub-path
+  base: process.env.WORKERS_CI ? '/' : '/saberPress/',
   // bitbucket.io does not serve `/topic` from `topic.html`, so keep `.html` in links there
   cleanUrls: !process.env.BITBUCKET_BUILD_NUMBER,
   lastUpdated: true,

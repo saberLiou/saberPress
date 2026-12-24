@@ -8,7 +8,8 @@
   Live site:
   <a href="https://saberliou.github.io/saberPress/">GitHub Pages</a> ·
   <a href="https://saberliou.gitlab.io/saberPress/">GitLab Pages</a> ·
-  <a href="https://saberliou.bitbucket.io/saberPress/">Bitbucket Cloud</a>
+  <a href="https://saberliou.bitbucket.io/saberPress/">Bitbucket Cloud</a> ·
+  <a href="https://saberpress.saberliou.workers.dev/">Cloudflare Workers</a>
 </p>
 
 <p align="center">
@@ -105,19 +106,20 @@ Skills for AI agents (Claude Code, Codex and others) live in `.ai/skills/<skill>
 
 ## Deployment
 
-Pushes to the default branch (`main`) build and deploy the site to GitHub Pages, GitLab Pages and Bitbucket Cloud respectively; all can also be triggered manually (Actions tab on GitHub, "Run pipeline" on GitLab and Bitbucket):
+Pushes to the default branch (`main`) build and deploy the site to GitHub Pages, GitLab Pages, Bitbucket Cloud and Cloudflare Workers respectively; the first three can also be triggered manually (Actions tab on GitHub, "Run pipeline" on GitLab and Bitbucket):
 
 ```text
  push main → npm ci → format:check → vitepress build → docs/.vitepress/dist → Pages
 ```
 
-| Host            | Pipeline                                           | URL                                        |
-| --------------- | -------------------------------------------------- | ------------------------------------------ |
-| GitHub Pages    | GitHub Actions (`.github/workflows/deploy.yml`)    | https://saberliou.github.io/saberPress/    |
-| GitLab Pages    | GitLab CI/CD (`.gitlab-ci.yml`, `build` → `pages`) | https://saberliou.gitlab.io/saberPress/    |
-| Bitbucket Cloud | Bitbucket Pipelines (`bitbucket-pipelines.yml`)    | https://saberliou.bitbucket.io/saberPress/ |
+| Host               | Pipeline                                           | URL                                        |
+| ------------------ | -------------------------------------------------- | ------------------------------------------ |
+| GitHub Pages       | GitHub Actions (`.github/workflows/deploy.yml`)    | https://saberliou.github.io/saberPress/    |
+| GitLab Pages       | GitLab CI/CD (`.gitlab-ci.yml`, `build` → `pages`) | https://saberliou.gitlab.io/saberPress/    |
+| Bitbucket Cloud    | Bitbucket Pipelines (`bitbucket-pipelines.yml`)    | https://saberliou.bitbucket.io/saberPress/ |
+| Cloudflare Workers | Workers Builds (`wrangler.jsonc`)                  | https://saberpress.saberliou.workers.dev/  |
 
-All hosts serve the site under the same sub-path, so `base: '/saberPress/'` is set in `docs/.vitepress/config.mts`.
+`base` in `docs/.vitepress/config.mts` is `/` on Cloudflare Workers, which serves the site from the domain root, and `/saberPress/` on the other hosts, which serve it under that sub-path.
 
 ## License
 
