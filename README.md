@@ -30,6 +30,7 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-24.22.3-5FA04E?logo=nodedotjs" alt="Node.js 24.22.3" /></a>
   <a href="https://vitepress.dev"><img src="https://img.shields.io/badge/VitePress-1.6.4-5C73E7?logo=vitepress" alt="VitePress 1.6.4" /></a>
   <a href="https://prettier.io"><img src="https://img.shields.io/badge/Prettier-3.10.1-F7B93E?logo=prettier" alt="Prettier 3.10.1" /></a>
+  <a href="https://developers.cloudflare.com/workers/wrangler"><img src="https://img.shields.io/badge/Wrangler-4.177.0-F38020?logo=cloudflareworkers" alt="Wrangler 4.177.0" /></a>
 </p>
 
 ## Development
